@@ -9,7 +9,7 @@
 
 Ce projet peut être travaillé par **deux agents** : Claude Code et Codex. Source de gouvernance : `META-AUDIT-CLAUDE/rapports/DECISION-GOUVERNANCE-CLAUDE-CODEX-2026-07-14.md`.
 
-- **Checkouts séparés** : Claude Code travaille sous `G:\CLAUDE-PROJETS\` ; Codex travaille sous `G:\CODEX\`. Aucun agent ne modifie le checkout de l'autre.
+- **Checkouts séparés** : Claude Code travaille sous `G:\CLAUDE-PROJETS\` sur Windows ou `$HOME/CLAUDE-PROJETS` sur macOS ; Codex travaille sous `G:\CODEX\` sur Windows ou `$HOME/CODEX` sur macOS. Aucun agent ne modifie le checkout de l'autre.
 - **Ne jamais supposer** qu'un checkout de l'autre agent existe : le vérifier, ne rien inventer.
 - **Remote arbitre** : le dépôt distant tranche entre les clones. Tout travail destiné à durer est poussé.
 - **Branches** : Claude utilise `claude/<sujet>`, Codex utilise `codex/<sujet>`. Jamais la même branche des deux côtés en même temps.
