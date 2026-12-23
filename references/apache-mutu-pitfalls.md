@@ -43,10 +43,7 @@ curl -u 'user:pass' https://monsite.com/wp-json/wp/v2/users/me
 **Fix** : avant chaque test/screenshot, purger les caches LiteSpeed :
 
 ```bash
-# Via mu-plugin compagnon (à étendre)
-curl -X POST -u 'user:pass' /wp-json/skill-test/v1/purge-caches
-
-# Ou via WP-CLI
+# Via WP-CLI
 wp litespeed-purge all
 
 # Ou côté WP, programmatiquement
@@ -54,7 +51,7 @@ do_action('litespeed_purge_post', $post_id);
 do_action('litespeed_purge_all');
 ```
 
-**Endpoint à ajouter au mu-plugin compagnon** :
+**Sans WP-CLI** : endpoint à ajouter soi-même au mu-plugin compagnon, qui ne le fournit pas :
 
 ```php
 register_rest_route('skill-test/v1', '/purge-caches', [
@@ -176,13 +173,13 @@ C'est exactement ce que fait `/skill-test/v1/regen-spectra` dans le mu-plugin.
    → meta._uag_custom_page_level_css inclus
 
 6. Configure page (no-title, sidebar, etc.)
-   → /skill-test/v1/configure-page (cf astra-page-template-rules.md)
+   → déjà fait à l'étape 5 si la page passe par scripts/post-page-via-rest.php (champ astra_meta de sa sortie)
 
 7. Force regen Spectra
    → /skill-test/v1/regen-spectra
 
 8. Purge caches LiteSpeed
-   → /skill-test/v1/purge-caches
+   → wp litespeed-purge all (cf Bug critique #2)
 
 9. Wait 2 secondes (LiteSpeed restart cache fresh)
 

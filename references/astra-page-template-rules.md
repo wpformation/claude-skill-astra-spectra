@@ -26,7 +26,9 @@ Conséquence : ton hero dramatique est précédé d'un titre de page par défaut
 
 ## Méthode 1 : via REST API meta update
 
-Au moment de POST la page, inclure le meta dans le payload :
+`scripts/post-page-via-rest.php` le fait seul : il envoie ces métas dès que le contenu a un H1 (`--astra-layout=auto`, le défaut ; `hero` pour forcer, `none` pour ne rien envoyer). Le champ `astra_meta` de sa sortie vaut `ok`, ou `ignored` quand le site ne les a pas enregistrées, par exemple sous un autre thème. `ast-title-bar-display` n'est pas envoyée : Astra ne la déclare pas en REST, WordPress l'ignore.
+
+Sans le script, inclure le meta dans le payload au moment de POST la page :
 
 ```bash
 curl -X POST -u "user:pass" /wp-json/wp/v2/pages \
@@ -48,9 +50,9 @@ curl -X POST -u "user:pass" /wp-json/wp/v2/pages \
 
 **Limite** : `meta` accepte uniquement les meta_keys déclarés en `show_in_rest: true`. Astra le fait pour ses meta principaux, mais si ça ne passe pas, utiliser méthode 2.
 
-## Méthode 2 : via mu-plugin compagnon
+## Méthode 2 : endpoint à écrire soi-même
 
-Dans `scripts/mu-plugin-skill-test.php`, ajouter un endpoint `/skill-test/v1/configure-page` :
+Seulement si la méthode 1 ne passe pas. `scripts/mu-plugin-skill-test.php` ne fournit pas cette route ; y ajouter un endpoint `/skill-test/v1/configure-page` :
 
 ```php
 register_rest_route('skill-test/v1', '/configure-page', [
@@ -191,7 +193,7 @@ Sans Astra Pro, le header reste opaque par-dessus le hero : moins joli mais OK.
 
 ## Validation
 
-Après POST + configure-page, vérifier :
+Après POST, vérifier :
 
 ```bash
 curl -s URL | grep -c '<h1'

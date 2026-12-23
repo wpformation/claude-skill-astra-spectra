@@ -702,6 +702,14 @@ Tu lis le bon doc, tu appliques, tu screenshootes, tu valides.
 
 ## [Unreleased]
 
+### Corrigé le 23/12/2026 : outils en retard sur les références
+
+- `scripts/post-page-via-rest.php` envoie les métas Astra quand le contenu a un H1 : plus de double H1. Nouvelle option `--astra-layout=auto|hero|none`, et champ `astra_meta` dans la sortie.
+- `scripts/pre-flight-check.php`, QUIRK-17 : contrôle `leftPadding` et `rightPadding`, lus par Spectra, et signale en P1 les attributs de bouton qu'il ne lit pas (`paddingBtnLeft`, `backgroundColor`, `hoverColor`, etc.).
+- Boutons de `hero-cta-split`, `pricing-3-tiers` et `cta-banner-fullwidth` : attributs et HTML refaits, ils sortaient en simples liens. Marges latérales de `pricing-3-tiers` portées à 32px.
+- Routes `configure-page` et `purge-caches` retirées de `SKILL.md` : le mu-plugin compagnon ne les a jamais fournies.
+- Essai sur un WordPress 7.2 jetable avec Astra 4.14.5 et Spectra 2.20.10, détail au quirk #17.
+
 ### Ajouté le 23/12/2026 : pièges du test cours-ndrc.fr, première fixture de palette, feuille de route
 
 - Quirk #13 : `site-post-title = disabled` est la méta qui retire le H1 sous Astra 4.14 ; `no-title.php` retiré, ce fichier n'existe pas dans Astra. Même correction dans `references/astra-page-template-rules.md` et 2 templates.

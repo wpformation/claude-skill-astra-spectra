@@ -17,7 +17,6 @@ Fichier concerné : `references/apache-mutu-pitfalls.md`
 
 Fichier concerné : `references/astra-page-template-rules.md`
 
-- [ ] Auto-application du config Astra par `scripts/post-page-via-rest.php` selon le type de page détecté (hero alignfull → no-title, article → with-title)
 - [ ] Documentation de Astra Pro features (header builder, footer builder, mega menu) dans `modules/astra/`
 - [ ] Variantes pour Astra Pro Custom Layouts (notification bar, sticky CTA, etc.)
 

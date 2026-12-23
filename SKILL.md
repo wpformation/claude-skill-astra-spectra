@@ -134,7 +134,7 @@ Vérifier que le site cible a :
 Pré-requis optionnels (active fonctionnalités bonus) :
 
 - **Astra theme actif** → débloque module Customizer (palette, header builder, footer builder)
-- **Mu-plugin compagnon `scripts/mu-plugin-skill-test.php` déployé** → débloque endpoints custom (regen-spectra, configure-page, purge-caches) qui rendent le pipeline plus fiable
+- **Mu-plugin compagnon `scripts/mu-plugin-skill-test.php` déployé** → débloque endpoints custom (regen-spectra, enable-on-page-css, upload-image, cleanup) qui rendent le pipeline plus fiable
 
 ## Architecture du skill
 

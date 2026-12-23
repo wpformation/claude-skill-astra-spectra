@@ -16,7 +16,14 @@
  *     [--status=draft|publish] \
  *     [--slug=mon-slug] \
  *     [--yoast-title="..."] \
- *     [--yoast-desc="..."]
+ *     [--yoast-desc="..."] \
+ *     [--astra-layout=auto|hero|none]
+ *
+ * --astra-layout : métas Astra envoyées avec la page.
+ *   auto (défaut) : comme hero si le contenu contient un H1, rien sinon.
+ *   hero          : titre de la page masqué, pleine largeur, sans sidebar.
+ *   none          : aucune méta Astra.
+ * Le champ astra_meta de la sortie dit ce que le site a enregistré.
  *
  *   echo "<!-- wp:paragraph --><p>...</p>" | php post-page-via-rest.php \
  *     --site-url=... --user=... --app-password=... --title="..."
@@ -62,6 +69,53 @@ function http_request($method, $url, $headers, $body = null) {
     return ['error' => $err, 'code' => 0, 'body' => null];
   }
   return ['error' => null, 'code' => $http_code, 'body' => $response];
+}
+
+/**
+ * Métas Astra à envoyer avec la page (quirk #13).
+ *
+ * Sans site-post-title = disabled, Astra affiche le titre de la page en H1
+ * au-dessus d'un contenu qui a déjà le sien. Clés et valeurs : config « Page
+ * avec hero alignfull » de references/astra-page-template-rules.md, réduites
+ * aux métas qu'Astra déclare en REST (ast-title-bar-display ne l'est pas).
+ *
+ * @param string $content Markup de la page.
+ * @param string $layout  auto | hero | none.
+ * @return array Métas, vide si la page garde la mise en page par défaut.
+ */
+function wpf_skill_astra_layout_meta($content, $layout = 'auto') {
+  if ($layout === 'auto') {
+    $has_h1 = (bool) preg_match('/<h1[\s>]|"headingTag"\s*:\s*"h1"/i', $content);
+    $layout = $has_h1 ? 'hero' : 'none';
+  }
+  if ($layout !== 'hero') return [];
+
+  return [
+    'site-post-title' => 'disabled',
+    'site-content-layout' => 'page-builder',
+    'site-sidebar-layout' => 'no-sidebar',
+    'ast-banner-title-visibility' => 'disabled',
+  ];
+}
+
+/**
+ * Compare les métas Astra envoyées à celles que la REST API renvoie.
+ * WordPress ignore sans erreur une méta non déclarée : c'est le cas de toutes
+ * celles-ci si le thème actif n'est pas Astra.
+ */
+function wpf_skill_astra_meta_report($sent, $returned) {
+  if (empty($sent)) return ['status' => 'not_sent'];
+  $returned = is_array($returned) ? $returned : [];
+  $ignored = [];
+  foreach ($sent as $key => $value) {
+    if (($returned[$key] ?? null) !== $value) $ignored[] = $key;
+  }
+  if (empty($ignored)) return ['status' => 'ok', 'saved' => $sent];
+  return [
+    'status' => 'ignored',
+    'ignored' => $ignored,
+    'note' => "Métas non enregistrées, le thème actif n'est sans doute pas Astra. Risque de double H1 : contrôler avec scripts/post-render-check.php, et voir le quirk #24 pour un block theme.",
+  ];
 }
 
 /**
@@ -231,6 +285,11 @@ function main() {
     }
   }
 
+  $astra_layout = $args['astra-layout'] ?? 'auto';
+  if (!in_array($astra_layout, ['auto', 'hero', 'none'], true)) {
+    fail('Invalid --astra-layout. Expected: auto, hero or none.');
+  }
+
   // Récupération du content
   $content = '';
   if (!empty($args['content-file'])) {
@@ -269,8 +328,9 @@ function main() {
   if (!empty($args['slug'])) $payload['slug'] = $args['slug'];
   if (!empty($args['excerpt'])) $payload['excerpt'] = $args['excerpt'];
 
-  // Yoast meta (si plugin actif sur le site)
-  $meta = [];
+  // Métas Astra (quirk #13), puis Yoast (si plugin actif sur le site)
+  $astra_meta = wpf_skill_astra_layout_meta($content, $astra_layout);
+  $meta = $astra_meta;
   if (!empty($args['yoast-title'])) $meta['_yoast_wpseo_title'] = $args['yoast-title'];
   if (!empty($args['yoast-desc'])) $meta['_yoast_wpseo_metadesc'] = $args['yoast-desc'];
   if (!empty($args['yoast-focuskw'])) $meta['_yoast_wpseo_focuskw'] = $args['yoast-focuskw'];
@@ -356,6 +416,7 @@ function main() {
     'status' => $data['status'] ?? null,
     'edit_url' => "$site_url/wp-admin/post.php?post={$data['id']}&action=edit",
     'preview_url' => $data['link'] ?? null,
+    'astra_meta' => wpf_skill_astra_meta_report($astra_meta, $data['meta'] ?? null),
     'spectra_assets_regen' => $assets_regen,
   ];
   echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

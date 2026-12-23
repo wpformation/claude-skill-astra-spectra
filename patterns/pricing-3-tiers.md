@@ -63,10 +63,10 @@ Le pattern par défaut ci-dessous fournit 3 features par tier. Pour en ajouter, 
 <!-- /wp:uagb/icon-list-child --></div>
 <!-- /wp:uagb/icon-list -->
 
-<!-- wp:uagb/buttons {"block_id":"pricing-t1-cta-wrap","align":"left"} -->
-<div class="wp-block-uagb-buttons uagb-block-pricing-t1-cta-wrap"><!-- wp:uagb/buttons-child {"block_id":"pricing-t1-cta","label":"{{T1_CTA}}","link":"{{T1_LINK}}","backgroundColor":"transparent","color":"var(--ast-global-color-0)","borderColor":"var(--ast-global-color-0)","borderStyle":"solid","borderWidth":2,"borderRadius":8,"hoverBackgroundColor":"var(--ast-global-color-0)","hoverColor":"var(--ast-global-color-5)","sizeType":"px","size":16,"paddingTop":12,"paddingBottom":12,"paddingLeft":24,"paddingRight":24,"fontWeight":600} -->
-<div class="wp-block-uagb-buttons-child uagb-block-pricing-t1-cta"><a class="uagb-buttons-repeater wp-block-uagb-buttons-child__link" href="{{T1_LINK}}"><span class="uagb-button-text">{{T1_CTA}}</span></a></div>
-<!-- /wp:uagb/buttons-child --></div>
+<!-- wp:uagb/buttons {"block_id":"pricing-t1-cta-wrap","classMigrate":true,"childMigrate":true,"align":"left"} -->
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-pricing-t1-cta-wrap"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap "><!-- wp:uagb/buttons-child {"block_id":"pricing-t1-cta","label":"{{T1_CTA}}","link":"{{T1_LINK}}","inheritFromTheme":false,"backgroundType":"transparent","color":"var(--ast-global-color-0)","btnBorderColor":"var(--ast-global-color-0)","btnBorderStyle":"solid","btnBorderTopWidth":2,"btnBorderRightWidth":2,"btnBorderBottomWidth":2,"btnBorderLeftWidth":2,"btnBorderTopLeftRadius":8,"btnBorderTopRightRadius":8,"btnBorderBottomLeftRadius":8,"btnBorderBottomRightRadius":8,"hBackground":"var(--ast-global-color-0)","hColor":"var(--ast-global-color-5)","sizeType":"px","size":16,"topPadding":12,"bottomPadding":12,"leftPadding":32,"rightPadding":32,"fontWeight":"600"} -->
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-pricing-t1-cta wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="{{T1_LINK}}" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">{{T1_CTA}}</div></a></div></div>
+<!-- /wp:uagb/buttons-child --></div></div>
 <!-- /wp:uagb/buttons --></div>
 <!-- /wp:uagb/container -->
 
@@ -97,10 +97,10 @@ Le pattern par défaut ci-dessous fournit 3 features par tier. Pour en ajouter, 
 <!-- /wp:uagb/icon-list-child --></div>
 <!-- /wp:uagb/icon-list -->
 
-<!-- wp:uagb/buttons {"block_id":"pricing-t2-cta-wrap","align":"left"} -->
-<div class="wp-block-uagb-buttons uagb-block-pricing-t2-cta-wrap"><!-- wp:uagb/buttons-child {"block_id":"pricing-t2-cta","label":"{{T2_CTA}}","link":"{{T2_LINK}}","backgroundColor":"var(--ast-global-color-0)","color":"var(--ast-global-color-5)","hoverBackgroundColor":"var(--ast-global-color-1)","hoverColor":"var(--ast-global-color-5)","borderRadius":8,"sizeType":"px","size":16,"paddingTop":14,"paddingBottom":14,"paddingLeft":28,"paddingRight":28,"fontWeight":600} -->
-<div class="wp-block-uagb-buttons-child uagb-block-pricing-t2-cta"><a class="uagb-buttons-repeater wp-block-uagb-buttons-child__link" href="{{T2_LINK}}"><span class="uagb-button-text">{{T2_CTA}}</span></a></div>
-<!-- /wp:uagb/buttons-child --></div>
+<!-- wp:uagb/buttons {"block_id":"pricing-t2-cta-wrap","classMigrate":true,"childMigrate":true,"align":"left"} -->
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-pricing-t2-cta-wrap"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap "><!-- wp:uagb/buttons-child {"block_id":"pricing-t2-cta","label":"{{T2_CTA}}","link":"{{T2_LINK}}","inheritFromTheme":false,"background":"var(--ast-global-color-0)","color":"var(--ast-global-color-5)","hBackground":"var(--ast-global-color-1)","hColor":"var(--ast-global-color-5)","btnBorderTopLeftRadius":8,"btnBorderTopRightRadius":8,"btnBorderBottomLeftRadius":8,"btnBorderBottomRightRadius":8,"sizeType":"px","size":16,"topPadding":14,"bottomPadding":14,"leftPadding":32,"rightPadding":32,"fontWeight":"600","btnBorderStyle":"none"} -->
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-pricing-t2-cta wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="{{T2_LINK}}" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">{{T2_CTA}}</div></a></div></div>
+<!-- /wp:uagb/buttons-child --></div></div>
 <!-- /wp:uagb/buttons --></div>
 <!-- /wp:uagb/container -->
 
@@ -127,10 +127,10 @@ Le pattern par défaut ci-dessous fournit 3 features par tier. Pour en ajouter, 
 <!-- /wp:uagb/icon-list-child --></div>
 <!-- /wp:uagb/icon-list -->
 
-<!-- wp:uagb/buttons {"block_id":"pricing-t3-cta-wrap","align":"left"} -->
-<div class="wp-block-uagb-buttons uagb-block-pricing-t3-cta-wrap"><!-- wp:uagb/buttons-child {"block_id":"pricing-t3-cta","label":"{{T3_CTA}}","link":"{{T3_LINK}}","backgroundColor":"transparent","color":"var(--ast-global-color-0)","borderColor":"var(--ast-global-color-0)","borderStyle":"solid","borderWidth":2,"borderRadius":8,"hoverBackgroundColor":"var(--ast-global-color-0)","hoverColor":"var(--ast-global-color-5)","sizeType":"px","size":16,"paddingTop":12,"paddingBottom":12,"paddingLeft":24,"paddingRight":24,"fontWeight":600} -->
-<div class="wp-block-uagb-buttons-child uagb-block-pricing-t3-cta"><a class="uagb-buttons-repeater wp-block-uagb-buttons-child__link" href="{{T3_LINK}}"><span class="uagb-button-text">{{T3_CTA}}</span></a></div>
-<!-- /wp:uagb/buttons-child --></div>
+<!-- wp:uagb/buttons {"block_id":"pricing-t3-cta-wrap","classMigrate":true,"childMigrate":true,"align":"left"} -->
+<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-pricing-t3-cta-wrap"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap "><!-- wp:uagb/buttons-child {"block_id":"pricing-t3-cta","label":"{{T3_CTA}}","link":"{{T3_LINK}}","inheritFromTheme":false,"backgroundType":"transparent","color":"var(--ast-global-color-0)","btnBorderColor":"var(--ast-global-color-0)","btnBorderStyle":"solid","btnBorderTopWidth":2,"btnBorderRightWidth":2,"btnBorderBottomWidth":2,"btnBorderLeftWidth":2,"btnBorderTopLeftRadius":8,"btnBorderTopRightRadius":8,"btnBorderBottomLeftRadius":8,"btnBorderBottomRightRadius":8,"hBackground":"var(--ast-global-color-0)","hColor":"var(--ast-global-color-5)","sizeType":"px","size":16,"topPadding":12,"bottomPadding":12,"leftPadding":32,"rightPadding":32,"fontWeight":"600"} -->
+<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-pricing-t3-cta wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="{{T3_LINK}}" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">{{T3_CTA}}</div></a></div></div>
+<!-- /wp:uagb/buttons-child --></div></div>
 <!-- /wp:uagb/buttons --></div>
 <!-- /wp:uagb/container --></div>
 <!-- /wp:uagb/container --></div>

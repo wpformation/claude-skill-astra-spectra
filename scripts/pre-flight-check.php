@@ -81,6 +81,23 @@ const ASTRA_GUARANTEED_SLOTS = [0, 1, 2, 3, 5];
 // Slots VARIABLES (à éviter sans helper resolve)
 const ASTRA_VARIABLE_SLOTS = [4, 6, 7, 8];
 
+// Noms d'attributs vus dans des markups générés, absents de uagb/buttons-child
+// (Spectra 2.20.5, includes/blocks/buttons-child/attributes.php) → nom lu par Spectra.
+const SPECTRA_BUTTON_UNREAD_ATTRS = [
+  'backgroundColor' => 'background',
+  'hoverBackgroundColor' => 'hBackground',
+  'hoverColor' => 'hColor',
+  'paddingTop' => 'topPadding',
+  'paddingBottom' => 'bottomPadding',
+  'paddingLeft' => 'leftPadding',
+  'paddingRight' => 'rightPadding',
+  'paddingBtnTop' => 'topPadding',
+  'paddingBtnBottom' => 'bottomPadding',
+  'paddingBtnLeft' => 'leftPadding',
+  'paddingBtnRight' => 'rightPadding',
+  'fontSize' => 'size',
+];
+
 function pre_flight_main($content, $css = '') {
   $report = [
     'status' => 'OK',
@@ -257,14 +274,29 @@ function pre_flight_main($content, $css = '') {
     }
   }
 
-  // === Quirk #17 : padding bouton CTA insuffisant ===
-  preg_match_all('/<!-- wp:uagb\/buttons-child\s+\{([^}]*)\}/', $content, $btn_matches);
-  foreach ($btn_matches[1] as $btn_attrs) {
-    if (preg_match('/"paddingBtnLeft":\s*(\d+)/', $btn_attrs, $m)) {
-      if ((int) $m[1] < 30) {
+  // === Quirk #17 : attributs de bouton que Spectra ne lit pas, padding insuffisant ===
+  // `.*?` jusqu'à ` -->` : un libellé {{CTA}} contient des accolades.
+  preg_match_all('/<!-- wp:uagb\/buttons-child\s+(\{.*?\})\s*\/?-->/s', $content, $btn_matches);
+  foreach ($btn_matches[1] as $btn_json) {
+    $btn = json_decode($btn_json, true);
+    if (!is_array($btn)) continue;
+    $btn_name = $btn['block_id'] ?? '?';
+
+    $unread = array_intersect_key(SPECTRA_BUTTON_UNREAD_ATTRS, $btn);
+    if ($unread) {
+      $renames = [];
+      foreach ($unread as $wrong => $right) $renames[] = "$wrong → $right";
+      $report['p1'][] = [
+        'code' => 'QUIRK-17',
+        'msg' => "Bouton '$btn_name' : attributs que Spectra ne lit pas sur uagb/buttons-child, donc sans effet. Renommer : " . implode(', ', $renames) . '.',
+      ];
+    }
+
+    foreach (['leftPadding', 'rightPadding'] as $side) {
+      if (isset($btn[$side]) && is_numeric($btn[$side]) && ($btn['paddingUnit'] ?? 'px') === 'px' && $btn[$side] < 30) {
         $report['p2'][] = [
           'code' => 'QUIRK-17',
-          'msg' => "paddingBtnLeft = {$m[1]}. < 30 = bouton pincé. Recommandé : 36-44 desktop.",
+          'msg' => "Bouton '$btn_name' : $side = {$btn[$side]}. < 30 = bouton pincé. Recommandé : 36-44 desktop.",
         ];
       }
     }

@@ -298,7 +298,7 @@ Voir `references/images-ratios.md`.
 }
 ```
 
-Si le rendu garde le padding du thème, le poser dans `_uag_custom_page_level_css`, seule voie vue en rendu réel à ce jour :
+Si le rendu garde le padding du thème, le poser dans `_uag_custom_page_level_css` :
 
 ```css
 .uagb-block-{slug}-cta-1 .wp-block-button__link { padding: 20px 40px !important; }
@@ -306,9 +306,12 @@ Si le rendu garde le padding du thème, le poser dans `_uag_custom_page_level_cs
 
 **Preuves** :
 - Rendu réel du 31/10/2026 (cours-ndrc.fr, Spectra 2.20.5, option à `enabled`) : `d18-v1-bureau-page-entiere.png` montre les 2 boutons au style du thème, `d18-v3-bureau-t18-hero.png` les montre corrigés par `inheritFromTheme: false` et le CSS de page (`screenshots/cours-ndrc-palette3/`, piège 2).
-- Code de Spectra 2.20.5, `UAGB_Block_Helper::get_buttons_child_selectors()` appelée hors de WordPress le 23/12/2026 : option à `enabled` et attribut absent, ni fond, ni couleur, ni arrondi, ni padding ; `inheritFromTheme: false` avec `paddingBtn*`, fond, couleur et arrondi, mais aucun padding ; avec `topPadding` et les 3 autres, `padding: 20px 40px` est émis. Ces 4 attributs n'ont pas encore été vus en rendu réel.
+- Code de Spectra 2.20.5, `UAGB_Block_Helper::get_buttons_child_selectors()` appelée hors de WordPress le 23/12/2026 : option à `enabled` et attribut absent, ni fond, ni couleur, ni arrondi, ni padding ; `inheritFromTheme: false` avec `paddingBtn*`, fond, couleur et arrondi, mais aucun padding ; avec `topPadding` et les 3 autres, `padding: 20px 40px` est émis.
+- Rendu réel du 23/12/2026 (WordPress 7.2 jetable, Astra 4.14.5, Spectra 2.20.10) : les 7 boutons de `hero-cta-split`, `pricing-3-tiers` et `cta-banner-fullwidth` ont leur fond et leurs marges (16px 32px pour le bouton principal du hero), sans CSS de page, option d'héritage à `disabled` comme à `enabled`. Avec `backgroundColor`, `paddingLeft` et l'ancien HTML, les mêmes boutons sortaient en simples liens, sans fond et avec 0px de marge.
 
-**Détection** : screenshot le bouton. 2 boutons identiques alors que le secondaire est transparent : héritage du thème. Label qui touche les bords : padding insuffisant. Lire l'option avant de générer : `wp option get uag_btn_inherit_from_theme`.
+**HTML du bouton** : le CSS de Spectra vise `.uagb-button__wrapper`, `.wp-block-button__link` et `.uagb-button__link`. Un `<a class="wp-block-uagb-buttons-child__link">` ne reçoit donc aucun style, même avec les bons attributs, et l'éditeur déclare le bloc invalide. Copier le HTML de `patterns/hero-cta-split.md`.
+
+**Détection** : screenshot le bouton. 2 boutons identiques alors que le secondaire est transparent : héritage du thème. Label qui touche les bords : padding insuffisant. Lire l'option avant de générer : `wp option get uag_btn_inherit_from_theme`. Avant le POST, `scripts/pre-flight-check.php` signale les attributs non lus (P1) et les marges latérales sous 30px (P2).
 
 ---
 
