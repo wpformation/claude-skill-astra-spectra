@@ -1,3 +1,13 @@
+---
+name: stats-bar-editorial
+tested-on-palettes:
+  - cours-ndrc-fr-palette3
+last-tested: 2026-10-31
+status: experimental  # 1 palette prouvée sur 3
+proof:
+  - screenshots/cours-ndrc-palette3/d18-v3-bureau-t18-stats.png
+---
+
 # Pattern : Stats Bar Editorial
 
 > **Use case** : barre de statistiques full-width avec drama éditorial. Eyebrow + heading + desc + 4 chiffres ÉNORMES en colonne avec accent line orange. Pattern pivot pour landings, pages services, à propos, formations.
@@ -27,7 +37,7 @@ uagb/container#stats (root, alignfull, bg #0F172A dark, padding 96px)
 | `{{STAT_1_VALUE}}` … `{{STAT_4_VALUE}}` | Les 4 chiffres | `227`, `33`, `22`, `87&thinsp;%` |
 | `{{STAT_1_LABEL}}` … `{{STAT_4_LABEL}}` | Les 4 labels uppercase | `Cours r&eacute;dig&eacute;s`, `Exercices types`, `QCM corrig&eacute;s`, `De r&eacute;ussite` |
 | `{{ACCENT_COLOR}}` | Couleur accent (chiffres + line) | `#FD9800` (orange WPF) ou `var(--ast-global-color-0)` |
-| `{{BG_COLOR}}` | Background section | `#0F172A` (slate dark) ou `var(--ast-global-color-2)` |
+| `{{BG_COLOR}}` | Background section | Couleur sombre de l'en-tête ou du pied de page du site, sinon `#0F172A` (jamais `color-2`, cf `semantic-color-roles.md`) |
 | `{{TEXT_COLOR}}` | Couleur texte sur bg dark | `#ffffff` |
 
 ## Block markup (squelette)

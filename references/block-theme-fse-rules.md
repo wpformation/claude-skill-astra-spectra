@@ -121,7 +121,7 @@ Les block themes définissent leurs couleurs, fonts, spacings dans `theme.json` 
 curl -s /wp-json/wp/v2/global-styles/themes/{theme-slug}
 ```
 
-et les utiliser à la place des `var(--ast-global-color-X)` Astra. **TODO v1.1+** : router automatiquement vers `--wp--preset--color-X` si block theme détecté.
+et les utiliser à la place des `var(--ast-global-color-X)` Astra. Le routage automatique vers `--wp--preset--color-X` n'existe pas encore (`ROADMAP.md`).
 
 En l'état (v1.0-rc4), le skill utilise des **hex directs** (`#2563EB`, `#0F172A`, etc.) en mode block theme, ce qui marche partout mais perd l'intégration palette du thème. C'est un trade-off acceptable pour la v1.0.
 
@@ -152,7 +152,6 @@ Quand `detect-environment.php` retourne `theme.is_block_theme: true` :
 4. ✅ Ne PAS tenter `update_post_meta('site-content-layout', 'page-builder')` (Astra-spécifique, ignoré)
 5. ✅ Ne PAS tenter `update_post_meta('ast-title-bar-display', 'disabled')` (Astra-spécifique)
 6. ⚠️ Avertir l'utilisateur qu'il peut toujours éditer le template via Apparence > Éditeur s'il veut customiser le header/footer
-7. 🔮 v1.1+ : détecter et utiliser les variables `--wp--preset--color-X` du thème
 
 ## Tests recommandés sur block themes FSE
 

@@ -5,6 +5,7 @@ Skill Claude Code publié (MIT) qui transforme un brief en page WordPress Spectr
 ## Commencer
 - Travail restant → A-FAIRE.md
 - Point d'entrée du skill (guardrails, règles) → SKILL.md ; présentation publique → README.md
+- Pistes v1.1 et suivantes → ROADMAP.md
 - Historique des versions → CHANGELOG.md ; installation → INSTALL.md
 - Pas de journal du jour ni de dossier de décisions : les décisions vivent dans CHANGELOG.md et les pull requests
 
@@ -15,7 +16,7 @@ Skill Claude Code publié (MIT) qui transforme un brief en page WordPress Spectr
 - Tests : évaluations → evals/ (run-evals.php) ; exemples complets → examples/
 
 ## Ranger
-- Captures et preuves visuelles → screenshots/<site-palette>/ (règles dans screenshots/README.md)
+- Captures et preuves visuelles → screenshots/<site-palette>/ (règles dans screenshots/README.md) ; palettes de test → screenshots/_palettes/
 - Lead magnet (PDF à venir) → lead-magnet/
 - Nouvelle règle ou piège → references/, puis mention dans CHANGELOG.md
 

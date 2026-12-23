@@ -97,6 +97,7 @@ Variante `uagb/post` avec `featured: true` :
 
 ```json
 {
+  "site-post-title": "disabled",
   "site-content-layout": "page-builder",
   "site-sidebar-layout": "no-sidebar",
   "ast-title-bar-display": "disabled",

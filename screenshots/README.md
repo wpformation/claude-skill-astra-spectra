@@ -25,6 +25,7 @@ Optionnel mais recommandé :
 ```
 screenshots/
 ├── README.md                              # ce fichier
+├── _palettes/                              # fixtures .json des palettes
 ├── _baseline/                              # captures de référence pour comparaison
 │   ├── astra-default-features-3-cols.png
 │   ├── astra-default-pricing-3-tiers.png
@@ -104,6 +105,8 @@ tested-on-palettes:
   - preset_8
 last-tested: 2026-05-03
 status: stable  # stable | experimental | broken
+proof:              # captures qui le montrent, obligatoire
+  - screenshots/astra-default/features-3-cols.png
 ---
 ```
 
@@ -111,43 +114,35 @@ Si `tested-on-palettes` est vide ou ne contient que 1-2 palettes → `status: ex
 
 ## Suite de palettes test fournies
 
-Le dossier `_palettes/` (à créer en v0.9+) contient des fixtures `.json` pour chaque palette à tester :
+Le dossier `screenshots/_palettes/` contient une fixture `.json` par palette à tester :
 
 ```
 _palettes/
-├── astra-default.json
-├── preset_3.json
-├── preset_8.json
-└── cours-ndrc-fr-palette3.json   # palette réelle relevée sur le site
+├── cours-ndrc-fr-palette3.json   # faite le 23/12/2026
+├── astra-default.json            # manque
+├── preset_3.json                 # manque
+└── preset_8.json                 # manque
 ```
 
-Chacun contient les 9 hex de la palette + le mapping résolu via `wpf_skill_resolve_color()` pour permettre des tests offline.
+Chacune contient les 9 hex de la palette, leurs luminances et le mapping résolu via `wpf_skill_resolve_color()`, pour permettre des tests offline. Le champ `proof` cite les captures qui montrent la palette ; une fixture sans capture ne s'ajoute pas. Modèle : `_palettes/cours-ndrc-fr-palette3.json`.
 
-Exemple `preset_8.json` :
+### Ce qui manque pour les 3 autres fixtures
 
-```json
-{
-  "name": "preset_8",
-  "label": "Orange gourmand (Astra preset)",
-  "palette": ["#FD9800", "#E98C00", "#0F172A", "#454F5E", "#FEF9E1", "#FFFFFF", "#F9F0C8", "#141006", "#222222"],
-  "luminances": [0.62, 0.55, 0.10, 0.30, 0.97, 1.00, 0.93, 0.06, 0.13],
-  "resolved": {
-    "bg_section": "#FFFFFF",
-    "bg_section_alt": "#FEF9E1",
-    "text_heading": "var(--ast-global-color-2)",
-    "text_inverse": "#FFFFFF",
-    "border_subtle": "#e5e7eb"
-  }
-}
-```
+- **Aucune capture ne montre la palette par défaut d'Astra.** `loginarmor-dev-astra-default/v1-rc1-fullpage.png` porte « Twenty Twenty-Five » en pied de page : elle a été prise sous ce thème, pas sous Astra. Elle ne prouve ni la palette par défaut ni le rendu d'un pattern sous Astra.
+- **Aucune capture de `preset_3` ni de `preset_8`.** Les hex de `preset_8` sont ceux de `cours-ndrc-fr-palette3`, mais il n'a pas été capturé comme preset.
+- **L'ordre des slots est à trancher avant de figer les hex.** Depuis Astra 4.8.9, un site neuf range ces palettes autrement (`Astra_Dynamic_CSS::astra_4_8_9_compatibility()`) : pour l'orange de `preset_8`, `color-4` vaut `#FFFFFF`, `color-5` `#FEF9E1`, `color-6` `#141006` et `color-7` `#F9F0C8`. Les valeurs de `scripts/apply-design-tokens.php` suivent l'ancien ordre, celui des sites installés avant cette version. Captures à faire sur un site neuf et sur un site ancien.
+
+### Ce qui manque pour `tested-on-palettes`
+
+3 patterns sur 35 portent l'en-tête, tous en `experimental` avec une seule palette : `features-numbered`, `stats-bar-editorial` et `landing-formation-complete`. Les captures de `loginarmor-dev-palette3/` montrent aussi un hero, des témoignages, une FAQ et un bandeau CTA, mais aucun document ne dit qu'ils viennent du balisage actuel de `patterns/` : ils restent sans en-tête. Il faut, pour chaque pattern, une page générée depuis son fichier et capturée sur chaque palette.
 
 ## TODO avant v1.0
 
 - [ ] Capturer les 9 patterns sur les 3 palettes minimum (27 screenshots)
 - [ ] Capturer les 3 templates (page-accueil, landing-saas, page-agence) sur 3 palettes (9 screenshots)
-- [ ] Ajouter les fixtures `_palettes/*.json` (3 fichiers minimum)
+- [ ] Ajouter les fixtures `_palettes/*.json` (3 fichiers minimum) : 1 faite, `cours-ndrc-fr-palette3.json`
 - [ ] Implémenter le workflow GitHub Actions de régression visuelle
-- [ ] Marquer `tested-on-palettes` dans tous les frontmatters de patterns
-- [x] Tester sur un site client réel (cours-ndrc.fr palette_3 idéalement, qui sert de baseline régression) : fait le 31/10/2026 sur un brouillon de 3 sections, 2 pièges nouveaux relevés, voir `cours-ndrc-palette3/README.md`
+- [ ] Marquer `tested-on-palettes` dans tous les frontmatters de patterns : 3 sur 35, sur 1 palette
+- [x] Tester sur un site client réel (cours-ndrc.fr palette_3 idéalement, qui sert de baseline régression) : fait le 31/10/2026 sur un brouillon de 3 sections, 3 pièges nouveaux relevés puis intégrés aux références le 23/12/2026, voir `cours-ndrc-palette3/README.md`
 
 Tant que cette TODO n'est pas cochée à 100 %, ne pas tag v1.0. La leçon de la v0.8.2 : 17 fixes techniques validés ne valent rien si le rendu visuel ne marche pas en production.

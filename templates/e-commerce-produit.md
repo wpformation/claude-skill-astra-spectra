@@ -163,6 +163,7 @@ JSON-LD à injecter dans le `<head>` via mu-plugin ou plugin Yoast :
 
 ```json
 {
+  "site-post-title": "disabled",
   "site-content-layout": "page-builder",
   "site-sidebar-layout": "no-sidebar",
   "ast-title-bar-display": "disabled"

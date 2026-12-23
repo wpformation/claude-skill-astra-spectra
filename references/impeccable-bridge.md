@@ -71,7 +71,7 @@ Quand tu invoques `/impeccable` et qu'il te donne un registre (« bold tech », 
 
 | /impeccable principe | Implémentation Spectra |
 |---|---|
-| Focal CTA = bouton primary 56-72px high, bg accent saturé | `uagb/buttons-child` avec `paddingBtnTop/Bottom:20-24`, `background:var(--ast-global-color-0)`, `paddingBtnLeft/Right:40-48` |
+| Focal CTA = bouton primary 56-72px high, bg accent saturé | `uagb/buttons-child` avec `inheritFromTheme:false`, `topPadding/bottomPadding:20-24`, `background:var(--ast-global-color-0)`, `leftPadding/rightPadding:40-48` |
 | Focal CTA = `uagb/marketing-button` enrichi prefix+label+suffix | Pattern `marketing-buttons.md` |
 | Secondaires = ghost button avec border 2px | `uagb/buttons-child` avec `backgroundType:transparent`, `btnBorderTopWidth:2`, `btnBorderColor:rgba(...)` |
 
@@ -204,12 +204,3 @@ php scripts/post-render-check.php --url={URL} --post-id={ID}
 ### Étape 6 : Screenshot validation OBLIGATOIRE
 
 Avant de claim « impeccable », screenshot de la page rendue (cf `workflows/screenshot-options.md`). Sans screenshot, tu qualifies de « composition non vérifiée visuellement » (cf règle 1 SKILL.md).
-
----
-
-## TODO v1.1+
-
-- [ ] Tagger explicitement chaque pattern dans `patterns/*.md` (frontmatter `tags: [editorial, bold, ...]`)
-- [ ] Endpoint `/impeccable` qui détecte si le skill astra-spectra est dispo et oriente directement vers les patterns mappés
-- [ ] Variantes par registre dans chaque pattern (e.g. `hero-cta-split-luxe.md`, `hero-cta-split-saas.md`)
-- [ ] Whitelist des CSS techniques `/impeccable` validés Spectra (drop cap version safe, etc.)

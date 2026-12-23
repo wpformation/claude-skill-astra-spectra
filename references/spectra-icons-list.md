@@ -176,10 +176,3 @@ Si tu détectes une icône doublonnée/invisible après screenshot :
 1. **Re-tester avec un nom de la whitelist** ci-dessus
 2. **Si toujours KO** → switch vers numéros éditoriaux 01/02/03
 3. **Si vraiment besoin** → custom SVG inline via `core/html`
-
-## TODO v1.1+
-
-- [ ] Endpoint `/skill-test/v1/inspect-icon/{name}` dans le mu-plugin compagnon
-- [ ] Auto-validation des noms d'icônes dans `scripts/validate-block-markup.php` (P1 si nom hors whitelist)
-- [ ] Whitelist exhaustive auto-générée depuis le code source Spectra (parser `dist/blocks.min.js` pour extraire la liste FA)
-- [ ] Tester sur Spectra v2.20+ pour voir si la liste évolue

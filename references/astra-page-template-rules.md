@@ -7,14 +7,15 @@
 Toute page générée par le skill qui contient un `uagb/info-box` H1 dans un hero doit avoir le post_meta suivant :
 
 ```php
-update_post_meta($post_id, '_wp_page_template', 'no-title.php');
-// OU plus robuste, configurer Astra meta directement
+update_post_meta($post_id, 'site-post-title', 'disabled'); // la méta qui retire le H1 du titre
 update_post_meta($post_id, 'site-content-layout', 'page-builder');
 update_post_meta($post_id, 'site-sidebar-layout', 'no-sidebar');
 update_post_meta($post_id, 'ast-title-bar-display', 'disabled');
 update_post_meta($post_id, 'ast-main-header-display', 'enabled');
 update_post_meta($post_id, 'ast-banner-title-visibility', 'disabled');
 ```
+
+`site-post-title` est indispensable : sans elle, `site-content-layout`, `site-sidebar-layout` et `ast-title-bar-display` laissent un double H1 (rendu réel du 31/10/2026 sous Astra 4.14.2, preuves au quirk #13 de `spectra-attributes-quirks.md`).
 
 Sans ça, Astra applique son template default qui :
 - Affiche `the_title()` en `<h1 class="entry-title">` au-dessus de `the_content()`
@@ -35,6 +36,7 @@ curl -X POST -u "user:pass" /wp-json/wp/v2/pages \
     "content": "...",
     "status": "publish",
     "meta": {
+      "site-post-title": "disabled",
       "site-content-layout": "page-builder",
       "site-sidebar-layout": "no-sidebar",
       "ast-title-bar-display": "disabled",
@@ -59,6 +61,7 @@ register_rest_route('skill-test/v1', '/configure-page', [
         $config = $req->get_param('config') ?: 'hero-page';
 
         if ($config === 'hero-page') {
+            update_post_meta($post_id, 'site-post-title', 'disabled');
             update_post_meta($post_id, 'site-content-layout', 'page-builder');
             update_post_meta($post_id, 'site-sidebar-layout', 'no-sidebar');
             update_post_meta($post_id, 'ast-title-bar-display', 'disabled');
@@ -87,6 +90,7 @@ curl -X POST -u "user:pass" /wp-json/skill-test/v1/configure-page \
 
 ```json
 {
+  "site-post-title": "disabled",
   "site-content-layout": "page-builder",
   "site-sidebar-layout": "no-sidebar",
   "ast-title-bar-display": "disabled",
@@ -117,6 +121,7 @@ Effet : title affiché en haut, breadcrumb visible, content centré max-width 80
 
 ```json
 {
+  "site-post-title": "disabled",
   "site-content-layout": "page-builder",
   "site-sidebar-layout": "no-sidebar",
   "ast-title-bar-display": "disabled",
@@ -133,6 +138,7 @@ Effet : ni header, ni footer, ni title. Page full-screen.
 
 ```json
 {
+  "site-post-title": "disabled",
   "site-content-layout": "page-builder",
   "site-sidebar-layout": "no-sidebar",
   "ast-title-bar-display": "disabled",
@@ -197,9 +203,3 @@ curl -s URL | grep -c 'entry-title'
 curl -s URL | grep -c 'ast-breadcrumbs'
 # Attendu : 0
 ```
-
-## TODO v1.1+
-
-- [ ] Auto-application du config Astra par `scripts/post-page-via-rest.php` selon le type de page détecté (hero alignfull → no-title, article → with-title)
-- [ ] Documentation de Astra Pro features (header builder, footer builder, mega menu) dans `modules/astra/`
-- [ ] Variantes pour Astra Pro Custom Layouts (notification bar, sticky CTA, etc.)

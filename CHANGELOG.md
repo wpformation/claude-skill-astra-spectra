@@ -702,6 +702,14 @@ Tu lis le bon doc, tu appliques, tu screenshootes, tu valides.
 
 ## [Unreleased]
 
+### Ajouté le 23/12/2026 : pièges du test cours-ndrc.fr, première fixture de palette, feuille de route
+
+- Quirk #13 : `site-post-title = disabled` est la méta qui retire le H1 sous Astra 4.14 ; `no-title.php` retiré, ce fichier n'existe pas dans Astra. Même correction dans `references/astra-page-template-rules.md` et 2 templates.
+- Quirk #17 : `inheritFromTheme: false` quand le site hérite du thème, et noms d'attributs corrigés (`topPadding`, `leftPadding`, `size` au lieu de `paddingBtnTop`, `paddingBtnLeft`, `fontSize`).
+- `references/semantic-color-roles.md` : fond d'une section sombre pris dans l'en-tête ou le pied de page du site, jamais dans `color-2`.
+- `screenshots/_palettes/cours-ndrc-fr-palette3.json`, et en-tête `tested-on-palettes` sur 3 patterns prouvés par capture. `screenshots/README.md` dit ce qui manque pour les autres.
+- `ROADMAP.md` réunit les pistes v1.1 et suivantes, retirées des références.
+
 ### À venir (v1.0 finale)
 
 - Compilation effective du PDF (Pandoc/Typst + 25 captures)

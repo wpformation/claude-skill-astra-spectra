@@ -1,3 +1,13 @@
+---
+name: features-numbered
+tested-on-palettes:
+  - cours-ndrc-fr-palette3
+last-tested: 2026-10-31
+status: experimental  # 1 palette prouvée sur 3
+proof:
+  - screenshots/cours-ndrc-palette3/d18-v3-bureau-t18-leviers.png
+---
+
 # Pattern : Features Numbered (alternative anti-icônes Font Awesome)
 
 > **Use case** : section « 3 piliers / méthode / approche » avec 3 cards en grille. Au lieu d'icônes Font Awesome (souvent doublonnées par fallback Spectra, cf piège #8), utilise des **gros numéros 01 / 02 / 03** orange + label uppercase + heading + desc. Style éditorial print magazine, plus distinctif.

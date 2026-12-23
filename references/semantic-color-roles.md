@@ -35,7 +35,7 @@ Pour les rôles non-couverts par les slots garantis, le skill utilise des hex ne
 |------|--------------|---------------|
 | `bg_section_alt` | `#fafafa` | Off-white universel, pas dépendant de la palette |
 | `bg_card_alt` | `#ffffff` | White pur, le plus contrastant possible |
-| `bg_dark` | `#0f172a` | Dark slate (un peu plus chaud qu'un noir pur) |
+| `bg_dark` | `#0f172a` | Dark slate, seulement si le site n'a aucune surface sombre (voir « Fond d'une section sombre ») |
 | `border_subtle` | `#e5e7eb` | Border gris très clair (Tailwind gray-200) |
 | `border_strong` | `#9ca3af` | Border gris medium (Tailwind gray-400) |
 | `text_inverse` | `#ffffff` | Texte sur fond primary saturé : white toujours OK |
@@ -43,6 +43,24 @@ Pour les rôles non-couverts par les slots garantis, le skill utilise des hex ne
 | `shadow_strong` | `rgba(0,0,0,0.16)` | Shadow plus marquée pour featured |
 
 **Tradeoff assumé** : ces hex ne propagent pas au changement de palette Astra. Mais ils garantissent que la page reste lisible sur n'importe quelle palette. Pour un site qui doit absolument se synchroniser avec la palette Astra à 100%, utiliser `wpf_skill_resolve_color()` au moment de la génération.
+
+## Fond d'une section sombre
+
+**Règle** : prendre la couleur calculée de l'en-tête ou du pied de page du site, jamais le slot du texte des titres (`color-2`). Une section sombre se voit juste à côté de ces surfaces : 2 sombres différents se remarquent.
+
+```js
+// Dans la console ou par Playwright, sur une page du site.
+// Lire la valeur sur l'élément qui porte le fond : un parent transparent rend rgba(0, 0, 0, 0).
+[...document.querySelectorAll('header, header *, footer, footer *')]
+  .map(e => getComputedStyle(e).backgroundColor)
+  .filter((c, i, t) => c !== 'rgba(0, 0, 0, 0)' && t.indexOf(c) === i);
+```
+
+- Site sans surface sombre : `#0f172a` reste la valeur par défaut.
+- `wpf_skill_resolve_color('bg_dark')` ne répond pas à cette question : il rend le slot le plus sombre de la palette, `#141006` sur palette_3, alors que les surfaces sombres du site sont en `#222222`.
+- Avec un fond identique au pied de page, une section sombre placée en dernier ne s'en distingue plus que par le filet du pied.
+
+**Preuve** (cours-ndrc.fr, palette_3, 31/10/2026) : hero en `#0F172A` (`color-2`) sous une barre de menu en `#222222` (`color-8`), jugé « bleu marine » par le propriétaire du site, seul reproche sur la page. Le même hero en `#222222` a été validé. Captures `d18-v3-bureau-t18-hero.png` et `d18-v4-bureau-t18-hero.png`, dans `screenshots/cours-ndrc-palette3/`.
 
 ## Convention pratique pour les patterns
 

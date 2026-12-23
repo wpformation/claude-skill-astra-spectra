@@ -379,4 +379,4 @@ Voir **règle 1 SKILL.md**. Sans screenshot, tu qualifies de **« composition no
 
 À chaque session où l'instance Claude fait un move design qui foire, **ajouter** un pitfall ici avec les 4 sections **Symptôme / Pourquoi / Quand OK / Alternative**. La doc est vivante.
 
-Goal v1.1+ : 90 % des « moves créatifs » qui foirent sont documentés ici. L'instance Claude lit cette doc avant d'oser, et choisit l'**alternative recommandée** par défaut.
+L'instance Claude lit cette doc avant d'oser, et choisit l'**alternative recommandée** par défaut.
