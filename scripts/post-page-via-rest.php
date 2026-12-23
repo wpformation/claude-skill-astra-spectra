@@ -20,10 +20,13 @@
  *     [--astra-layout=auto|hero|none]
  *
  * --astra-layout : métas Astra envoyées avec la page.
- *   auto (défaut) : comme hero si le contenu contient un H1, rien sinon.
+ *   auto (défaut) : comme hero si le HTML du contenu a un H1, rien sinon.
  *   hero          : titre de la page masqué, pleine largeur, sans sidebar.
  *   none          : aucune méta Astra.
- * Le champ astra_meta de la sortie dit ce que le site a enregistré.
+ * Le champ astra_meta.status de la sortie dit ce que le site a enregistré :
+ *   ok       : toutes les métas envoyées sont enregistrées.
+ *   ignored  : au moins une ne l'est pas (liste dans astra_meta.ignored).
+ *   not_sent : aucune envoyée (none, ou auto sans H1), la page garde son titre.
  *
  *   echo "<!-- wp:paragraph --><p>...</p>" | php post-page-via-rest.php \
  *     --site-url=... --user=... --app-password=... --title="..."
@@ -72,6 +75,24 @@ function http_request($method, $url, $headers, $body = null) {
 }
 
 /**
+ * Le HTML du contenu a-t-il un H1 ?
+ *
+ * Les commentaires sont retirés d'abord : un H1 cité dans une note ne s'affiche
+ * pas, et masquer le titre de la page la laisserait sans H1. Les attributs JSON
+ * des blocs partent avec eux : les blocs de titre de Spectra (info-box,
+ * advanced-heading) enregistrent leur balise dans le HTML, `headingTag` seul
+ * n'affiche rien. Même chose pour script, style et template.
+ */
+function wpf_skill_has_h1($content) {
+  $html = preg_replace(
+    ['/<!--.*?(?:-->|\z)/s', '/<(script|style|template)\b[^>]*>.*?<\/\1\s*>/is'],
+    '',
+    $content
+  );
+  return (bool) preg_match('/<h1[\s>]/i', $html ?? $content);
+}
+
+/**
  * Métas Astra à envoyer avec la page (quirk #13).
  *
  * Sans site-post-title = disabled, Astra affiche le titre de la page en H1
@@ -85,8 +106,7 @@ function http_request($method, $url, $headers, $body = null) {
  */
 function wpf_skill_astra_layout_meta($content, $layout = 'auto') {
   if ($layout === 'auto') {
-    $has_h1 = (bool) preg_match('/<h1[\s>]|"headingTag"\s*:\s*"h1"/i', $content);
-    $layout = $has_h1 ? 'hero' : 'none';
+    $layout = wpf_skill_has_h1($content) ? 'hero' : 'none';
   }
   if ($layout !== 'hero') return [];
 

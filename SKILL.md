@@ -249,7 +249,7 @@ Skill :
   7. POST page draft via scripts/post-page-via-rest.php
   8. Update meta CSS via scripts/update-page-meta-css.php (tag-aware)
   9. Force regen Spectra via scripts/regen-spectra.php
-  10. Configure Astra page template via mu-plugin (no-title)
+  10. Contrôler astra_meta.status dans la sortie de l'étape 7 : ok attendu pour une page avec hero (references/astra-page-template-rules.md)
   11. Validation visuelle via workflows/visual-validation-loop.md
 ```
 

@@ -704,8 +704,10 @@ Tu lis le bon doc, tu appliques, tu screenshootes, tu valides.
 
 ### Corrigé le 23/12/2026 : outils en retard sur les références
 
-- `scripts/post-page-via-rest.php` envoie les métas Astra quand le contenu a un H1 : plus de double H1. Nouvelle option `--astra-layout=auto|hero|none`, et champ `astra_meta` dans la sortie.
-- `scripts/pre-flight-check.php`, QUIRK-17 : contrôle `leftPadding` et `rightPadding`, lus par Spectra, et signale en P1 les attributs de bouton qu'il ne lit pas (`paddingBtnLeft`, `backgroundColor`, `hoverColor`, etc.).
+- `scripts/post-page-via-rest.php` envoie les métas Astra quand le HTML du contenu a un H1 : plus de double H1. Un H1 cité dans un commentaire ne compte pas. Nouvelle option `--astra-layout=auto|hero|none`, et champ `astra_meta.status` dans la sortie (`ok`, `ignored`, `not_sent`).
+- `scripts/pre-flight-check.php`, QUIRK-17 : contrôle `leftPadding` et `rightPadding`, lus par Spectra, et signale en P1 les attributs de bouton qu'il ne lit pas (`paddingBtnLeft`, `backgroundColor`, `hoverColor`, etc.). Signale aussi en P1 un bouton dont le HTML n'a pas les classes visées par le CSS de Spectra, et bloque (P0) sur des attributs JSON illisibles.
+- `references/semantic-color-roles.md`, `design-system-tokens.md` et `spectra-blocks-catalog.md` donnent les attributs de bouton lus par Spectra (`background`, `hBackground`, `hColor`).
+- `evals/check-tools.php` : 31 cas de contrôle de ces 2 scripts, sans WordPress.
 - Boutons de `hero-cta-split`, `pricing-3-tiers` et `cta-banner-fullwidth` : attributs et HTML refaits, ils sortaient en simples liens. Marges latérales de `pricing-3-tiers` portées à 32px.
 - Routes `configure-page` et `purge-caches` retirées de `SKILL.md` : le mu-plugin compagnon ne les a jamais fournies.
 - Essai sur un WordPress 7.2 jetable avec Astra 4.14.5 et Spectra 2.20.10, détail au quirk #17.

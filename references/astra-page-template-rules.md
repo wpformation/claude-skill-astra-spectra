@@ -26,7 +26,17 @@ Conséquence : ton hero dramatique est précédé d'un titre de page par défaut
 
 ## Méthode 1 : via REST API meta update
 
-`scripts/post-page-via-rest.php` le fait seul : il envoie ces métas dès que le contenu a un H1 (`--astra-layout=auto`, le défaut ; `hero` pour forcer, `none` pour ne rien envoyer). Le champ `astra_meta` de sa sortie vaut `ok`, ou `ignored` quand le site ne les a pas enregistrées, par exemple sous un autre thème. `ast-title-bar-display` n'est pas envoyée : Astra ne la déclare pas en REST, WordPress l'ignore.
+`scripts/post-page-via-rest.php` le fait seul : il envoie ces métas dès que le HTML du contenu a un H1 (`--astra-layout=auto`, le défaut ; `hero` pour forcer, `none` pour ne rien envoyer). Un H1 cité dans un commentaire, ou un `headingTag` sans balise `<h1>` dans le HTML, ne compte pas.
+
+Lire ensuite `astra_meta.status` dans sa sortie. La page n'est configurée que s'il vaut `ok` :
+
+| `astra_meta.status` | Sens | Suite |
+|---|---|---|
+| `ok` | Toutes les métas envoyées sont enregistrées (liste dans `astra_meta.saved`) | Rien |
+| `ignored` | Au moins une ne l'est pas (liste dans `astra_meta.ignored`), par exemple sous un autre thème | Risque de double H1 : méthode 2, ou quirk #24 sous un block theme |
+| `not_sent` | Aucune méta envoyée : option `none`, ou contenu sans H1 en `auto` | Rien si la page doit garder son titre et sa mise en page, sinon envoyer les métas ci-dessous à `/wp-json/wp/v2/pages/{id}` (relancer le script créerait une seconde page) |
+
+`ast-title-bar-display` n'est pas envoyée : Astra ne la déclare pas en REST, WordPress l'ignore.
 
 Sans le script, inclure le meta dans le payload au moment de POST la page :
 

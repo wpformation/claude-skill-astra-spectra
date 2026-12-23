@@ -56,19 +56,19 @@ C'est ce qui permet aux templates du skill d'être **rebrandable en 30 secondes*
 ```json
 // CTA primaire
 {
-  "backgroundColor": "var(--ast-global-color-0)",
+  "background": "var(--ast-global-color-0)",
   "color": "var(--ast-global-color-4)",
-  "hoverBackgroundColor": "var(--ast-global-color-1)"
+  "hBackground": "var(--ast-global-color-1)"
 }
 
 // CTA secondaire (ghost)
 {
-  "backgroundColor": "transparent",
+  "backgroundType": "transparent",
   "color": "var(--ast-global-color-0)",
   "borderColor": "var(--ast-global-color-0)",
   "borderWidth": 2,
-  "hoverBackgroundColor": "var(--ast-global-color-0)",
-  "hoverColor": "var(--ast-global-color-4)"
+  "hBackground": "var(--ast-global-color-0)",
+  "hColor": "var(--ast-global-color-4)"
 }
 ```
 

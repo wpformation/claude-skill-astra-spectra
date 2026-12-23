@@ -173,7 +173,8 @@ C'est exactement ce que fait `/skill-test/v1/regen-spectra` dans le mu-plugin.
    → meta._uag_custom_page_level_css inclus
 
 6. Configure page (no-title, sidebar, etc.)
-   → déjà fait à l'étape 5 si la page passe par scripts/post-page-via-rest.php (champ astra_meta de sa sortie)
+   → déjà fait à l'étape 5 si la page passe par scripts/post-page-via-rest.php ET que sa sortie donne astra_meta.status = ok
+   → ignored ou not_sent : rien n'est garanti, voir le tableau de astra-page-template-rules.md (méthode 1)
 
 7. Force regen Spectra
    → /skill-test/v1/regen-spectra

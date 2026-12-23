@@ -9,7 +9,7 @@ Ces 5 slots ont une sémantique stable. On peut les utiliser via `var(--ast-glob
 | Slot | Rôle garanti | Plage luminance | Utilisation pattern |
 |------|--------------|-----------------|---------------------|
 | `0` | **Primary** (CTA, accents, links) | saturé (S > 0.5 typique) | `iconColor`, bouton primary `background`, link color |
-| `1` | **Secondary primary** (hover state, variant) | saturé, plus sombre que 0 | bouton primary `hoverBackgroundColor` |
+| `1` | **Secondary primary** (hover state, variant) | saturé, plus sombre que 0 | bouton primary `hBackground` |
 | `2` | **Heading text** | < 0.20 (très sombre) | `headingColor` sur fond clair |
 | `3` | **Body text** | 0.15-0.45 (sombre dim) | `subHeadingColor`, `descColor`, body |
 | `5` | **Body bg** | > 0.95 (presque blanc) | fond de section principale, fond de card |

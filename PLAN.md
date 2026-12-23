@@ -13,7 +13,7 @@ Skill Claude Code publié (MIT) qui transforme un brief en page WordPress Spectr
 - Connaissance (pièges, baselines, règles) → references/
 - Patterns et templates de pages → patterns/, templates/ ; recettes Spectra et Astra → modules/
 - Procédures pas à pas → workflows/ ; scripts PHP utilitaires → scripts/
-- Tests : évaluations → evals/ (run-evals.php) ; exemples complets → examples/
+- Tests : évaluations → evals/ (run-evals.php, et check-tools.php sans WordPress) ; exemples complets → examples/
 
 ## Ranger
 - Captures et preuves visuelles → screenshots/<site-palette>/ (règles dans screenshots/README.md) ; palettes de test → screenshots/_palettes/
