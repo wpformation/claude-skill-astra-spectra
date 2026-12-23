@@ -131,10 +131,3 @@ curl /wp-json/wp/v2/media/{id} | jq '{w:.media_details.width,h:.media_details.he
 ```
 
 Si ratio = 1.778 → 16:9 OK pour hero. Si ratio = 0.667 → 2:3 portrait, ne PAS mettre dans hero.
-
-## TODO v1.1+
-
-- [ ] `scripts/validate-image-ratio.php` qui prend un media_id + un pattern_id, vérifie ratio compatible, suggère alternative
-- [ ] Bibliothèque d'images stock auto-uploadable via `/skill-test/v1/upload-stock-image?theme=education&ratio=16:9`
-- [ ] Crop intelligent avant upload (smart crop avec face detection si visage à préserver)
-- [ ] Génération AI optionnelle si l'utilisateur ne fournit pas d'image

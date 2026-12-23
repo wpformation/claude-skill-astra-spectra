@@ -207,10 +207,3 @@ Si l'utilisateur déploie sur o2switch / OVH mutu :
 3. Désactiver le cache LiteSpeed pour les pages en cours de génération (purge auto à chaque update)
 4. Whitelist IP si tests intensifs (rate limit OVH/o2switch ~30 req/sec strict)
 5. Pour des opérations bulk (>10 pages), faire des batches de 5 avec sleep 2s entre
-
-## TODO v1.1+
-
-- [ ] Endpoint `/skill-test/v1/diagnose-host` qui détecte automatiquement l'hébergeur et flag les pièges connus
-- [ ] Auto-injection du RewriteRule HTTP_AUTHORIZATION dans `.htaccess` via mu-plugin (avec confirmation user)
-- [ ] Détection LiteSpeed installé + auto-purge avant chaque hit frontend dans les workflows
-- [ ] Tests sur Kinsta, WP Engine, Cloudways (managed WP) : souvent sans ces pièges Apache mutu

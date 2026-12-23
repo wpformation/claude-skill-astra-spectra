@@ -129,6 +129,8 @@ L'inner content `<p class="uagb-faq-content">` doit AUSSI contenir le texte de r
 
 **Détection** : tester sur 3 palettes (default, preset_3 orange, preset_8 vert). Si une section apparaît noire/illisible sur l'une d'elles, c'est ce piège.
 
+**Cas du fond d'une section sombre** : le slot du texte des titres (`color-2`) n'est pas un fond, même quand il est sombre. Sur cours-ndrc.fr, `#0F172A` posé en fond de hero sous une barre de menu `#222222` paraissait bleu marine. Prendre la couleur calculée de la barre de menu ou du pied de page du site : règle, mesure et preuves dans `references/semantic-color-roles.md`, section « Fond d'une section sombre ».
+
 Voir `references/astra-palette-mechanics.md` pour la table complète + résolution.
 
 ---
@@ -205,15 +207,22 @@ Voir `references/astra-palette-mechanics.md` pour la table complète + résoluti
 
 **Cause** : Astra default page template applique `the_title()` en H1 au-dessus de `the_content()`. Pour les pages avec un hero qui contient déjà son H1, il faut désactiver ce title.
 
-**Fix** : forcer `_wp_page_template = "no-title.php"` OU plus robuste, configurer Astra meta :
+**Fix** : poser `site-post-title = disabled`, la méta qui retire le titre, avec les métas de mise en page :
 
 ```php
+update_post_meta($post_id, 'site-post-title', 'disabled');              // retire le H1 du titre
 update_post_meta($post_id, 'site-content-layout', 'page-builder');
 update_post_meta($post_id, 'site-sidebar-layout', 'no-sidebar');
 update_post_meta($post_id, 'ast-title-bar-display', 'disabled');
 ```
 
-**Détection** : view-source sur la page → grep `<h1>`. Si tu as 2+ matches, double H1.
+Sans `site-post-title`, les 3 autres métas laissent le double H1. `_wp_page_template = "no-title.php"` ne sert à rien : Astra 4.14.2 ne contient pas ce fichier.
+
+**Preuves** :
+- Rendu réel du 31/10/2026 (cours-ndrc.fr, Astra 4.14.2, brouillon 2889) : double H1 avec les 3 métas, un seul H1 avec `site-post-title` (`screenshots/cours-ndrc-palette3/README.md`, piège 1).
+- Code d'Astra 4.14.2 : `Astra_Meta_Box_Operations::post_title()` lit `site-post-title` et coupe le filtre `astra_the_title_enabled`, que `astra_the_title()` consulte avant d'écrire le titre. `ast-title-bar-display` n'y est qu'écrite, par les compatibilités Elementor, Beaver Builder et Visual Composer (Astra Pro non vérifié).
+
+**Détection** : view-source sur la page → grep `<h1`. Si tu as 2+ matches, double H1. `scripts/post-render-check.php` compte aussi les H1 du rendu.
 
 ---
 
@@ -265,26 +274,41 @@ Voir `references/images-ratios.md`.
 
 ---
 
-## 17. `uagb/buttons-child` `paddingBtnLeft/Right` < 30 → bouton pincé
+## 17. `uagb/buttons-child` : réglages ignorés (`inheritFromTheme`, `paddingBtn*`) et bouton pincé
 
-**Symptôme** : bouton CTA visible mais avec un padding horizontal de 16-20px qui le rend étriqué.
+**Symptôme** : l'un des deux.
+- Les boutons sortent au style du thème : couleur, bordure et arrondi du bloc sont ignorés, le bouton secondaire « ghost » est plein comme le primaire.
+- Le bouton a ses couleurs, mais un padding horizontal de 16-20px qui le rend étriqué.
 
-**Cause** : default Spectra. Pour un look pro, 36-44px de padding horizontal est nécessaire.
+**Cause** :
+- Quand l'option du site `uag_btn_inherit_from_theme` vaut `enabled`, l'attribut `inheritFromTheme` vaut `true` par défaut, et Spectra n'émet aucune de ces règles CSS pour le bouton.
+- Les attributs `paddingBtnTop/Bottom/Left/Right` ne sont pas lus par `uagb/buttons-child` (ils existent sur d'autres blocs, `info-box` ou `modal`). Les siens s'appellent `topPadding`, `bottomPadding`, `leftPadding` et `rightPadding`. Pour un look pro, 36-44px de padding horizontal est nécessaire.
 
 **Fix** : sur chaque `uagb/buttons-child`, ajouter :
 
 ```json
 {
-  "paddingBtnTop": 20,
-  "paddingBtnBottom": 20,
-  "paddingBtnLeft": 40,
-  "paddingBtnRight": 40,
+  "inheritFromTheme": false,
+  "topPadding": 20,
+  "bottomPadding": 20,
+  "leftPadding": 40,
+  "rightPadding": 40,
   "fontWeight": "700",
-  "fontSize": 16
+  "size": 16
 }
 ```
 
-**Détection** : screenshot le bouton. Si le label touche les bords, padding insuffisant.
+Si le rendu garde le padding du thème, le poser dans `_uag_custom_page_level_css`, seule voie vue en rendu réel à ce jour :
+
+```css
+.uagb-block-{slug}-cta-1 .wp-block-button__link { padding: 20px 40px !important; }
+```
+
+**Preuves** :
+- Rendu réel du 31/10/2026 (cours-ndrc.fr, Spectra 2.20.5, option à `enabled`) : `d18-v1-bureau-page-entiere.png` montre les 2 boutons au style du thème, `d18-v3-bureau-t18-hero.png` les montre corrigés par `inheritFromTheme: false` et le CSS de page (`screenshots/cours-ndrc-palette3/`, piège 2).
+- Code de Spectra 2.20.5, `UAGB_Block_Helper::get_buttons_child_selectors()` appelée hors de WordPress le 23/12/2026 : option à `enabled` et attribut absent, ni fond, ni couleur, ni arrondi, ni padding ; `inheritFromTheme: false` avec `paddingBtn*`, fond, couleur et arrondi, mais aucun padding ; avec `topPadding` et les 3 autres, `padding: 20px 40px` est émis. Ces 4 attributs n'ont pas encore été vus en rendu réel.
+
+**Détection** : screenshot le bouton. 2 boutons identiques alors que le secondaire est transparent : héritage du thème. Label qui touche les bords : padding insuffisant. Lire l'option avant de générer : `wp option get uag_btn_inherit_from_theme`.
 
 ---
 

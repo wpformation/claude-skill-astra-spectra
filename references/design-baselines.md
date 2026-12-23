@@ -382,7 +382,7 @@ Quand tu n'as pas Astra (ou que les slots variables sont risqués), utiliser ces
 | Text muted | `#64748B` |
 | Bg light | `#F8FAFC` |
 | Bg white | `#FFFFFF` |
-| Bg dark hero | `#0F172A` |
+| Bg dark hero | `#0F172A`, ou la couleur sombre de l'en-tête ou du pied de page si le site en a une (`semantic-color-roles.md`) |
 | Border | `#E2E8F0` |
 | Accent secondaire (success / open) | `#10B981` |
 
@@ -415,5 +415,3 @@ Quand tu n'as pas Astra (ou que les slots variables sont risqués), utiliser ces
 ## Comment cette doc évolue
 
 À chaque session où l'instance Claude doit **inventer** une valeur typo/spacing parce qu'elle n'est pas dans ce baseline, **ajouter cette valeur** au baseline avec son default + range + hard limit.
-
-Goal v1.1+ : 100 % des valeurs typo/spacing utilisables sont dans ce baseline. Plus jamais d'improvisation.

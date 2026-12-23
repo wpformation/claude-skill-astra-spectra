@@ -215,11 +215,3 @@ add_action('wp_head', function () {
 **Coexistence** avec le hook Spectra natif : si Spectra réussit à hook (sur d'autres pages, ou après une mise à jour Spectra qui fixerait le bug), on aura 2 `<style>` identiques dans `<head>`. C'est inoffensif (le navigateur applique les deux, le second écrase le premier sur conflits → idempotent).
 
 Depuis v1.0-rc4, ce workaround est **inclus par défaut** dans `scripts/mu-plugin-skill-test.php`. Aucune action utilisateur supplémentaire requise tant que le mu-plugin est déployé.
-
-## TODO v1.1+
-
-- [ ] Auto-générer le CSS depuis le markup template (parse `block_id` + lookup table de styles attendus)
-- [ ] Détecter les conflits entre CSS skill et CSS user existant (autre que via balises tag-aware)
-- [ ] Documenter pour chaque pattern (`patterns/*.md`) le CSS overrides associé attendu
-- [ ] Endpoint REST pour valider post-render que le `<style id="uagb-style-frontend-X">` est bien dans le HTML
-- [ ] Si Spectra v2.20+ fixe le bug `wp_head`, marquer le workaround comme deprecated (mais le garder pour les sites non-upgradés)

@@ -1,0 +1,50 @@
+{
+    "name": "cours-ndrc-fr-palette3",
+    "label": "Orange WPF (palette_3 de cours-ndrc.fr)",
+    "source": "Les 9 hex posés par /skill-test/v1/setup (scripts/mu-plugin-skill-test.php) pour les captures de screenshots/loginarmor-dev-palette3/ ; slots 0, 2, 4, 7 et 8 concordants avec la documentation de cours-ndrc.fr ; mêmes valeurs que preset_8 dans scripts/apply-design-tokens.php",
+    "proof": [
+        "screenshots/loginarmor-dev-palette3/v093-FINAL-fullpage.png",
+        "screenshots/cours-ndrc-palette3/d18-v4-bureau-page-entiere.png"
+    ],
+    "palette": [
+        "#FD9800",
+        "#E98C00",
+        "#0F172A",
+        "#454F5E",
+        "#FEF9E1",
+        "#FFFFFF",
+        "#F9F0C8",
+        "#141006",
+        "#222222"
+    ],
+    "luminances": [
+        0.65,
+        0.6,
+        0.09,
+        0.3,
+        0.97,
+        1,
+        0.93,
+        0.06,
+        0.13
+    ],
+    "resolved": {
+        "bg_page": "#FFFFFF",
+        "bg_section": "#FFFFFF",
+        "bg_section_alt": "#FEF9E1",
+        "bg_card": "#ffffff",
+        "bg_dark": "#141006",
+        "text_heading": "var(--ast-global-color-2)",
+        "text_body": "var(--ast-global-color-3)",
+        "text_muted": "var(--ast-global-color-3)",
+        "text_inverse": "#ffffff",
+        "accent_primary": "var(--ast-global-color-0)",
+        "accent_secondary": "var(--ast-global-color-1)",
+        "border_subtle": "#e5e7eb",
+        "border_strong": "#9ca3af",
+        "shadow_neutral": "rgba(0,0,0,0.08)",
+        "shadow_strong": "rgba(0,0,0,0.16)",
+        "shadow_hover": "rgba(0,0,0,0.20)"
+    },
+    "site_dark_surface": "#222222"
+}

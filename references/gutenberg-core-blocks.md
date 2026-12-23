@@ -315,9 +315,3 @@ Par défaut, les colonnes ne wrappent pas sur mobile. Pour wrap, ajouter classe 
 
 ### `core/gallery` mode masonry
 Default = grille fixe, pas masonry. Pour masonry, utiliser `uagb/image-gallery` ou ajouter CSS Masonry custom.
-
-## TODO v1.1+
-
-- [ ] `references/core-blocks-attributes.md` exhaustif (tous les attributs JSON pour chaque bloc)
-- [ ] Validation que le user a bien WordPress 6.0+ (certains blocs core sont apparus en 6.0/6.1)
-- [ ] Patterns combinés core+uagb pour articles éditoriaux (cf `patterns/article-content-rich.md`)

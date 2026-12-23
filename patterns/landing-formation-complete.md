@@ -1,3 +1,14 @@
+---
+name: landing-formation-complete
+tested-on-palettes:
+  - cours-ndrc-fr-palette3
+last-tested: 2026-05-02
+status: experimental  # 1 palette prouvée sur 3
+proof:
+  - screenshots/loginarmor-dev-palette3/v091-iter3-WOW-fullpage.png
+  - screenshots/loginarmor-dev-palette3/v093-FINAL-fullpage.png
+---
+
 # Pattern : Landing Formation Complète (Natures-style)
 
 > **Use case** : page d'atterrissage complète pour une formation, un site éducatif, un cours en ligne, un programme de coaching. Combine les 7 sections clé du démo Spectra Natures dans un assemblage validé visuellement sur palette agressive (palette_3 cours-ndrc.fr orange/dark/cream).

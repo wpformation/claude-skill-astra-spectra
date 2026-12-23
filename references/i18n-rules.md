@@ -184,9 +184,3 @@ Préserver les accents et apostrophes des noms propres :
 | **Portugais** | `ã õ á é í ó ú ç ª º` → entities standard |
 
 Pour chaque langue, le pattern doit avoir une variante `<lang>-<region>.json` qui contient les variables (eyebrows, headlines, descs) traduites avec les bonnes entities.
-
-## TODO v1.1+
-
-- [ ] Variantes `fr-FR.json`, `en-US.json`, `de-DE.json`, `es-ES.json` pour les 12 patterns
-- [ ] Auto-vérification mojibake post-POST via `scripts/validate-i18n.php`
-- [ ] Linter dans `validate-block-markup.php` qui flag les apostrophes droites dans le contenu rédactionnel

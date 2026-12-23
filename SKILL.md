@@ -392,7 +392,9 @@ Cf `scripts/update-page-meta-css.php` pour la logique tag-aware.
 | Mojibake `â€` | i18n-rules | HTML entities, pas UTF-8 direct |
 | Stats vert/bleu sur palette_3 | semantic-color-roles | Slots GARANTIS uniquement, hex direct sinon |
 | Inline styles disparus après save Gutenberg | persistent-css-overrides | Mettre dans meta `_uag_custom_page_level_css` |
-| Double H1 (post_title + hero H1) | astra-page-template-rules | Forcer no-title via post_meta |
+| Double H1 (post_title + hero H1) | quirks #13 + astra-page-template-rules | Post_meta `site-post-title = disabled` |
+| Boutons au style du thème, couleurs ignorées | quirks #17 | `"inheritFromTheme": false` sur chaque bouton |
+| Section sombre qui jure avec le menu | semantic-color-roles | Fond pris dans l'en-tête ou le pied de page du site |
 | 401 REST API o2switch | apache-mutu-pitfalls | RewriteRule HTTP_AUTHORIZATION dans .htaccess |
 | Image story portrait recadrée | images-ratios | Image landscape 16:5 (1200×400) |
 | Hero overlay illisible | patterns/hero-image-overlay | overlayOpacity 0.65 max |
