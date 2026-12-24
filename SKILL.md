@@ -134,7 +134,7 @@ Vérifier que le site cible a :
 Pré-requis optionnels (active fonctionnalités bonus) :
 
 - **Astra theme actif** → débloque module Customizer (palette, header builder, footer builder)
-- **Mu-plugin compagnon `scripts/mu-plugin-skill-test.php` déployé** → débloque endpoints custom (regen-spectra, configure-page, purge-caches) qui rendent le pipeline plus fiable
+- **Mu-plugin compagnon `scripts/mu-plugin-skill-test.php` déployé** → débloque endpoints custom (regen-spectra, enable-on-page-css, upload-image, cleanup) qui rendent le pipeline plus fiable
 
 ## Architecture du skill
 
@@ -249,7 +249,7 @@ Skill :
   7. POST page draft via scripts/post-page-via-rest.php
   8. Update meta CSS via scripts/update-page-meta-css.php (tag-aware)
   9. Force regen Spectra via scripts/regen-spectra.php
-  10. Configure Astra page template via mu-plugin (no-title)
+  10. Contrôler astra_meta.status dans la sortie de l'étape 7 : ok attendu pour une page avec hero (references/astra-page-template-rules.md)
   11. Validation visuelle via workflows/visual-validation-loop.md
 ```
 

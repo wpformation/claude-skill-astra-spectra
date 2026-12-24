@@ -702,6 +702,17 @@ Tu lis le bon doc, tu appliques, tu screenshootes, tu valides.
 
 ## [Unreleased]
 
+### Corrigé le 23/12/2026 : outils en retard sur les références
+
+- `scripts/post-page-via-rest.php` envoie les métas Astra quand le HTML du contenu a un H1 : plus de double H1. Un H1 cité dans un commentaire ne compte pas. Nouvelle option `--astra-layout=auto|hero|none`, et champ `astra_meta.status` dans la sortie (`ok`, `ignored`, `not_sent`).
+- `scripts/pre-flight-check.php`, QUIRK-17 : contrôle `leftPadding` et `rightPadding`, lus par Spectra, et signale en P1 les attributs de bouton qu'il ne lit pas (`paddingBtnLeft`, `backgroundColor`, `hoverColor`, etc.). Signale aussi en P1 un bouton dont le HTML n'a pas les classes visées par le CSS de Spectra, et bloque (P0) sur des attributs JSON illisibles. Signale enfin en P1 un bouton sans `inheritFromTheme` dont le texte, le fond, la bordure ou les marges intérieures sont réglés : Spectra les ignore sur un site qui hérite des boutons du thème.
+- `references/semantic-color-roles.md`, `design-system-tokens.md` et `spectra-blocks-catalog.md` donnent les attributs de bouton lus par Spectra (`background`, `hBackground`, `hColor`).
+- `evals/check-tools.php` : 41 cas de contrôle de ces 2 scripts, sans WordPress.
+- Boutons de `hero-cta-split`, `pricing-3-tiers` et `cta-banner-fullwidth` : attributs et HTML refaits, ils sortaient en simples liens. Marges latérales de `pricing-3-tiers` portées à 32px.
+- `inheritFromTheme: false` ajouté aux 2 boutons de `hero-image-overlay`, seul pattern où il manquait, aux 4 boutons de l'exemple `landing-formation-complete` et aux exemples de bouton des références.
+- Routes `configure-page` et `purge-caches` retirées de `SKILL.md` : le mu-plugin compagnon ne les a jamais fournies.
+- Essai sur un WordPress 7.2 jetable avec Astra 4.14.5 et Spectra 2.20.10, détail au quirk #17.
+
 ### Ajouté le 23/12/2026 : pièges du test cours-ndrc.fr, première fixture de palette, feuille de route
 
 - Quirk #13 : `site-post-title = disabled` est la méta qui retire le H1 sous Astra 4.14 ; `no-title.php` retiré, ce fichier n'existe pas dans Astra. Même correction dans `references/astra-page-template-rules.md` et 2 templates.

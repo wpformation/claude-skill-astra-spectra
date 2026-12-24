@@ -21,6 +21,14 @@ php evals/run-evals.php --category=astra
 php evals/run-evals.php --id=validate-01-malformed-markup
 ```
 
+### Outils, sans WordPress
+
+```bash
+php evals/check-tools.php
+```
+
+Contrôle `scripts/post-page-via-rest.php` (détection du H1, `astra_meta.status`) et `scripts/pre-flight-check.php` (QUIRK-17), sur des cas courts et sur les boutons des patterns et des références. Code de sortie 1 si un cas échoue.
+
 ### En CI (proposition)
 
 Pas encore intégré. Pour ajouter une CI dans un fork :

@@ -81,6 +81,27 @@ const ASTRA_GUARANTEED_SLOTS = [0, 1, 2, 3, 5];
 // Slots VARIABLES (à éviter sans helper resolve)
 const ASTRA_VARIABLE_SLOTS = [4, 6, 7, 8];
 
+// Noms d'attributs vus dans des markups générés, absents de uagb/buttons-child
+// (Spectra 2.20.5, includes/blocks/buttons-child/attributes.php) → nom lu par Spectra.
+const SPECTRA_BUTTON_UNREAD_ATTRS = [
+  'backgroundColor' => 'background',
+  'hoverBackgroundColor' => 'hBackground',
+  'hoverColor' => 'hColor',
+  'paddingTop' => 'topPadding',
+  'paddingBottom' => 'bottomPadding',
+  'paddingLeft' => 'leftPadding',
+  'paddingRight' => 'rightPadding',
+  'paddingBtnTop' => 'topPadding',
+  'paddingBtnBottom' => 'bottomPadding',
+  'paddingBtnLeft' => 'leftPadding',
+  'paddingBtnRight' => 'rightPadding',
+  'fontSize' => 'size',
+];
+
+// Réglages que Spectra n'émet pas quand le bouton hérite du thème : texte, fond, bordure, marges intérieures.
+// Marges extérieures, ombre et icône sortent toujours (get_buttons_child_selectors(), Spectra 2.20.10).
+const SPECTRA_BUTTON_INHERITED_ATTRS = '/^(h?color|h?background|(hover)?backgroundType|(hover)?gradient.+|(btn)?border.+|(top|right|bottom|left)(Tablet|Mobile)?Padding)$/i';
+
 function pre_flight_main($content, $css = '') {
   $report = [
     'status' => 'OK',
@@ -257,14 +278,73 @@ function pre_flight_main($content, $css = '') {
     }
   }
 
-  // === Quirk #17 : padding bouton CTA insuffisant ===
-  preg_match_all('/<!-- wp:uagb\/buttons-child\s+\{([^}]*)\}/', $content, $btn_matches);
-  foreach ($btn_matches[1] as $btn_attrs) {
-    if (preg_match('/"paddingBtnLeft":\s*(\d+)/', $btn_attrs, $m)) {
-      if ((int) $m[1] < 30) {
+  // === Quirk #17 : JSON illisible, attributs que Spectra ne lit pas, HTML sans les classes de son CSS, padding insuffisant ===
+  // Attributs lus jusqu'à `-->`, pas jusqu'à une accolade : un libellé {{CTA}} en contient, un JSON cassé peut ne pas en avoir.
+  preg_match_all('/<!-- wp:uagb\/buttons-child(?=[\s\/])(.*?)(\/?)-->/s', $content, $btn_matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+  foreach ($btn_matches as $m) {
+    $btn_json = trim($m[1][0]);
+    $btn_line = substr_count($content, "\n", 0, $m[0][1]) + 1;
+    $btn = $btn_json === '' ? [] : json_decode($btn_json, true);
+    if (!is_array($btn) || ($btn_json !== '' && $btn_json[0] !== '{')) {
+      $btn_name = preg_match('/"block_id"\s*:\s*"([^"]+)"/', $btn_json, $id) ? $id[1] : '?';
+      $report['p0'][] = [
+        'code' => 'QUIRK-17',
+        'msg' => "Bouton '$btn_name' (ligne $btn_line) : attributs JSON illisibles (" . json_last_error_msg() . "). WordPress les perd tous, block_id compris : bouton sans style. Chercher une virgule en trop, un guillemet ou une accolade manquante.",
+      ];
+      continue;
+    }
+    $btn_name = $btn['block_id'] ?? '?';
+
+    // HTML enregistré du bouton, jusqu'au commentaire de bloc suivant : le CSS de Spectra ne vise que ces classes.
+    $btn_html = '';
+    if ($m[2][0] === '') {
+      $start = $m[0][1] + strlen($m[0][0]);
+      $btn_html = preg_split('/<!--\s+\/?wp:/', substr($content, $start), 2)[0];
+    }
+    preg_match_all('/\sclass=(["\'])(.*?)\1/s', $btn_html, $class_matches);
+    $btn_classes = preg_split('/\s+/', implode(' ', $class_matches[2]), -1, PREG_SPLIT_NO_EMPTY);
+    // Bouton secondaire hérité du thème : Spectra écrit ast-outline-button à la place de wp-block-button__link.
+    if (($btn['buttonType'] ?? '') === 'secondary' && ($btn['inheritFromTheme'] ?? true) && in_array('ast-outline-button', $btn_classes, true)) {
+      $btn_classes[] = 'wp-block-button__link';
+    }
+    $expected = ['uagb-button__wrapper', 'uagb-buttons-repeater', 'wp-block-button__link'];
+    // Bouton réduit à son icône : Spectra n'écrit pas le libellé.
+    if (empty($btn['removeText'])) $expected[] = 'uagb-button__link';
+    $missing = array_diff($expected, $btn_classes);
+    if ($missing) {
+      $report['p1'][] = [
+        'code' => 'QUIRK-17',
+        'msg' => "Bouton '$btn_name' (ligne $btn_line) : classes absentes du HTML : " . implode(', ', $missing) . ". Le CSS de Spectra les vise : sans elles, le bouton perd ses marges, sa bordure et la couleur de son texte. Copier le HTML de patterns/hero-cta-split.md.",
+      ];
+    }
+
+    $unread = array_intersect_key(SPECTRA_BUTTON_UNREAD_ATTRS, $btn);
+    if ($unread) {
+      $renames = [];
+      foreach ($unread as $wrong => $right) $renames[] = "$wrong → $right";
+      $report['p1'][] = [
+        'code' => 'QUIRK-17',
+        'msg' => "Bouton '$btn_name' : attributs que Spectra ne lit pas sur uagb/buttons-child, donc sans effet. Renommer : " . implode(', ', $renames) . '.',
+      ];
+    }
+
+    // Absent, l'attribut prend la valeur de l'option du site : le même bouton change d'un site à l'autre.
+    if (!array_key_exists('inheritFromTheme', $btn)) {
+      $set = array_filter($btn, fn($value) => $value !== '' && $value !== null);
+      $lost = preg_grep(SPECTRA_BUTTON_INHERITED_ATTRS, array_keys($set));
+      if ($lost) {
+        $report['p1'][] = [
+          'code' => 'QUIRK-17',
+          'msg' => "Bouton '$btn_name' (ligne $btn_line) : \"inheritFromTheme\" absent. Si l'option uag_btn_inherit_from_theme du site vaut 'enabled', Spectra ignore " . implode(', ', $lost) . '. Ajouter "inheritFromTheme":false.',
+        ];
+      }
+    }
+
+    foreach (['leftPadding', 'rightPadding'] as $side) {
+      if (isset($btn[$side]) && is_numeric($btn[$side]) && ($btn['paddingUnit'] ?? 'px') === 'px' && $btn[$side] < 30) {
         $report['p2'][] = [
           'code' => 'QUIRK-17',
-          'msg' => "paddingBtnLeft = {$m[1]}. < 30 = bouton pincé. Recommandé : 36-44 desktop.",
+          'msg' => "Bouton '$btn_name' : $side = {$btn[$side]}. < 30 = bouton pincé. Recommandé : 36-44 desktop.",
         ];
       }
     }
