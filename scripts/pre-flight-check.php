@@ -98,6 +98,10 @@ const SPECTRA_BUTTON_UNREAD_ATTRS = [
   'fontSize' => 'size',
 ];
 
+// Réglages que Spectra n'émet pas quand le bouton hérite du thème : texte, fond, bordure, marges intérieures.
+// Marges extérieures, ombre et icône sortent toujours (get_buttons_child_selectors(), Spectra 2.20.10).
+const SPECTRA_BUTTON_INHERITED_ATTRS = '/^(h?color|h?background|(hover)?backgroundType|(hover)?gradient.+|(btn)?border.+|(top|right|bottom|left)(Tablet|Mobile)?Padding)$/i';
+
 function pre_flight_main($content, $css = '') {
   $report = [
     'status' => 'OK',
@@ -322,6 +326,18 @@ function pre_flight_main($content, $css = '') {
         'code' => 'QUIRK-17',
         'msg' => "Bouton '$btn_name' : attributs que Spectra ne lit pas sur uagb/buttons-child, donc sans effet. Renommer : " . implode(', ', $renames) . '.',
       ];
+    }
+
+    // Absent, l'attribut prend la valeur de l'option du site : le même bouton change d'un site à l'autre.
+    if (!array_key_exists('inheritFromTheme', $btn)) {
+      $set = array_filter($btn, fn($value) => $value !== '' && $value !== null);
+      $lost = preg_grep(SPECTRA_BUTTON_INHERITED_ATTRS, array_keys($set));
+      if ($lost) {
+        $report['p1'][] = [
+          'code' => 'QUIRK-17',
+          'msg' => "Bouton '$btn_name' (ligne $btn_line) : \"inheritFromTheme\" absent. Si l'option uag_btn_inherit_from_theme du site vaut 'enabled', Spectra ignore " . implode(', ', $lost) . '. Ajouter "inheritFromTheme":false.',
+        ];
+      }
     }
 
     foreach (['leftPadding', 'rightPadding'] as $side) {

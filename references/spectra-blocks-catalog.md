@@ -212,6 +212,7 @@ team, testimonial, timeline, wp-search
   "label": "Cliquez ici",
   "link": "https://...",
   "target": "_self" | "_blank",
+  "inheritFromTheme": false,
   "background": "var(--ast-global-color-0)",
   "color": "var(--ast-global-color-4)",
   "hBackground": "var(--ast-global-color-1)",

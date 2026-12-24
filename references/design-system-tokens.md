@@ -56,6 +56,7 @@ C'est ce qui permet aux templates du skill d'être **rebrandable en 30 secondes*
 ```json
 // CTA primaire
 {
+  "inheritFromTheme": false,
   "background": "var(--ast-global-color-0)",
   "color": "var(--ast-global-color-4)",
   "hBackground": "var(--ast-global-color-1)"
@@ -63,6 +64,7 @@ C'est ce qui permet aux templates du skill d'être **rebrandable en 30 secondes*
 
 // CTA secondaire (ghost)
 {
+  "inheritFromTheme": false,
   "backgroundType": "transparent",
   "color": "var(--ast-global-color-0)",
   "borderColor": "var(--ast-global-color-0)",

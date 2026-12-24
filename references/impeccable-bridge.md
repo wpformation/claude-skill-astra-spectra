@@ -73,7 +73,7 @@ Quand tu invoques `/impeccable` et qu'il te donne un registre (« bold tech », 
 |---|---|
 | Focal CTA = bouton primary 56-72px high, bg accent saturé | `uagb/buttons-child` avec `inheritFromTheme:false`, `topPadding/bottomPadding:20-24`, `background:var(--ast-global-color-0)`, `leftPadding/rightPadding:40-48` |
 | Focal CTA = `uagb/marketing-button` enrichi prefix+label+suffix | Pattern `marketing-buttons.md` |
-| Secondaires = ghost button avec border 2px | `uagb/buttons-child` avec `backgroundType:transparent`, `btnBorderTopWidth:2`, `btnBorderColor:rgba(...)` |
+| Secondaires = ghost button avec border 2px | `uagb/buttons-child` avec `inheritFromTheme:false`, `backgroundType:transparent`, `btnBorderTopWidth:2`, `btnBorderColor:rgba(...)` |
 
 ### 4. Drop cap éditorial (1re lettre énorme)
 

@@ -112,7 +112,7 @@ L'image en haut a `imageBorderTopLeftRadius: 6` + `imageBorderBottomLeftRadius: 
 }
 ```
 
-Pas de fond, pas de border, juste texte + icône → look éditorial discret. Hover passe au primary, comme un lien actif.
+Pas de fond, pas de border, juste texte + icône → look éditorial discret. Hover passe au primary, comme un lien actif. En reprenant ce bouton, ajouter `"inheritFromTheme": false`, sinon un site qui hérite des boutons du thème ignore son fond et sa couleur (quirk #17).
 
 ### 6. Grille 3-cards avec `equalHeight: true`
 

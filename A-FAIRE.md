@@ -1,6 +1,6 @@
 # À faire : claude-skill-astra-spectra
 
-Mis à jour le 23/12/2026 par Claude Code (écarts d'outils corrigés, essai sur un WordPress jetable). Ce fichier est chargé à l'ouverture de chaque session : les points datés échus ou à 7 jours sont signalés dans la première réponse. Un point par ligne ; le détail reste dans l'issue, la pull request ou le document lié.
+Mis à jour le 24/12/2026 par Claude Code (contrôle d'`inheritFromTheme` sur les boutons). Ce fichier est chargé à l'ouverture de chaque session : les points datés échus ou à 7 jours sont signalés dans la première réponse. Un point par ligne ; le détail reste dans l'issue, la pull request ou le document lié.
 
 ## Attend Fabrice
 

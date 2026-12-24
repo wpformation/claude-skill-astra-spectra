@@ -61,20 +61,38 @@ function button($attrs, $link_class = 'wp-block-button__link', $label = '<div cl
     . '<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-cta wp-block-button"><div class="uagb-button__wrapper">'
     . "<a class=\"uagb-buttons-repeater $link_class\" href=\"#\">$label</a></div></div>\n<!-- /wp:uagb/buttons-child -->\n";
 }
-$good = '{"block_id":"cta","background":"#000","leftPadding":32,"rightPadding":32}';
+$good = '{"block_id":"cta","inheritFromTheme":false,"background":"#000","leftPadding":32,"rightPadding":32}';
 $old_html = '<div class="wp-block-uagb-buttons-child uagb-block-cta"><a class="uagb-buttons-repeater wp-block-uagb-buttons-child__link" href="#"><span class="uagb-button-text">Essai</span></a></div>';
 
 check('bouton conforme', [], quirk17(button($good)));
-check('libellé avec accolades', [], quirk17(button('{"block_id":"cta","label":"{{CTA}}","leftPadding":32}')));
+check('libellé avec accolades', [], quirk17(button('{"block_id":"cta","inheritFromTheme":false,"label":"{{CTA}}","leftPadding":32}')));
 check('icône seule, sans libellé', [], quirk17(button('{"block_id":"cta","removeText":true}', 'wp-block-button__link', '')));
 check('secondaire hérité du thème', [], quirk17(button('{"block_id":"cta","buttonType":"secondary","inheritFromTheme":true}', 'ast-outline-button')));
 check('ancien HTML, bons attributs', ['p1'], quirk17("<!-- wp:uagb/buttons-child $good -->\n$old_html\n<!-- /wp:uagb/buttons-child -->"));
 check('ancien HTML suivi d\'un bouton conforme', ['p1'], quirk17("<!-- wp:uagb/buttons-child $good -->\n$old_html\n<!-- /wp:uagb/buttons-child -->\n" . button($good)));
 check('bouton sans HTML', ['p1'], quirk17('<!-- wp:uagb/buttons-child ' . $good . ' /-->'));
 check('virgule en trop', ['p0'], quirk17(button('{"block_id":"cta","leftPadding":8,}')));
-check('accolade manquante, bouton suivant contrôlé', ['p0', 'p2'], quirk17(button('{"block_id":"a","leftPadding":32') . button('{"block_id":"b","leftPadding":8}')));
+check('accolade manquante, bouton suivant contrôlé', ['p0', 'p2'], quirk17(button('{"block_id":"a","leftPadding":32') . button('{"block_id":"b","inheritFromTheme":false,"leftPadding":8}')));
 check('attribut non lu', ['p1'], quirk17(button('{"block_id":"cta","hoverBackgroundColor":"#000"}')));
-check('padding étroit', ['p2'], quirk17(button('{"block_id":"cta","leftPadding":8}')));
+check('padding étroit', ['p2'], quirk17(button('{"block_id":"cta","inheritFromTheme":false,"leftPadding":8}')));
+
+// Sans inheritFromTheme, un site réglé sur l'héritage du thème ignore couleurs, bordures et marges intérieures.
+$inherit_cases = [
+  'couleur du texte' => ['"color":"#fff"', ['p1']],
+  'fond transparent' => ['"backgroundType":"transparent"', ['p1']],
+  'dégradé au survol' => ['"hovergradientColor1":"#000"', ['p1']],
+  'marge intérieure' => ['"topPadding":20', ['p1']],
+  'marge intérieure sur mobile' => ['"leftMobilePadding":32', ['p1']],
+  'bordure' => ['"btnBorderTopWidth":2', ['p1']],
+  'valeur vide' => ['"color":"","btnBorderColor":""', []],
+  'aucun réglage' => ['"label":"Essai"', []],
+  // Spectra émet ces réglages même quand le bouton hérite du thème.
+  'marge extérieure, ombre et icône' => ['"topMargin":20,"boxShadowColor":"#000","iconColor":"#fff"', []],
+  'hérite du thème, choix écrit' => ['"color":"#fff","inheritFromTheme":true', []],
+];
+foreach ($inherit_cases as $label => [$attrs, $expected]) {
+  check("inheritFromTheme, $label", $expected, quirk17(button('{"block_id":"cta",' . $attrs . '}')));
+}
 
 $broken = pre_flight_main("\n\n" . button('{"block_id":"cta","leftPadding":8,}'));
 check('JSON illisible : envoi bloqué', 'BLOCKED', $broken['status']);
@@ -102,6 +120,7 @@ foreach (glob(__DIR__ . '/../references/*.md') as $file) {
     foreach (array_keys(SPECTRA_BUTTON_UNREAD_ATTRS) as $attr) {
       if (strpos($example, "\"$attr\"") !== false) $unread[] = basename($file) . " : $attr";
     }
+    if (strpos($example, '"inheritFromTheme"') === false) $unread[] = basename($file) . ' : inheritFromTheme absent';
   }
 }
 check('exemples de bouton des références', [], $unread);

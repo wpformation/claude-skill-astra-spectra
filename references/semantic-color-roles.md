@@ -68,13 +68,13 @@ Pour les rôles non-couverts par les slots garantis, le skill utilise des hex ne
 <!-- ✅ BON : slots garantis + hex neutres -->
 <!-- wp:uagb/container {"backgroundColor":"var(--ast-global-color-5)"} -->  <!-- bg main -->
 <!-- wp:uagb/info-box {"backgroundColor":"#fafafa"} -->                       <!-- bg card alt -->
-<!-- wp:uagb/buttons-child {"borderColor":"#e5e7eb"} -->                      <!-- border subtle -->
-<!-- wp:uagb/buttons-child {"background":"var(--ast-global-color-0)","color":"#ffffff"} --> <!-- CTA primary -->
+<!-- wp:uagb/buttons-child {"inheritFromTheme":false,"borderColor":"#e5e7eb"} -->                      <!-- border subtle -->
+<!-- wp:uagb/buttons-child {"inheritFromTheme":false,"background":"var(--ast-global-color-0)","color":"#ffffff"} --> <!-- CTA primary -->
 
 <!-- ❌ MAUVAIS : slots variables pour rôles fixes -->
 <!-- wp:uagb/container {"backgroundColor":"var(--ast-global-color-7)"} -->  <!-- 🔴 noir sur palette_3 -->
 <!-- wp:uagb/info-box {"backgroundColor":"var(--ast-global-color-4)"} -->     <!-- 🔴 crème sur palette_3 -->
-<!-- wp:uagb/buttons-child {"borderColor":"var(--ast-global-color-8)"} -->    <!-- 🔴 gris foncé sur palette_3 -->
+<!-- wp:uagb/buttons-child {"inheritFromTheme":false,"borderColor":"var(--ast-global-color-8)"} -->    <!-- 🔴 gris foncé sur palette_3 -->
 ```
 
 ## Résolution dynamique avec `wpf_skill_resolve_color()`
