@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Remplace dans un markup les blocs déclarés invalides par leur forme canonique
-(sortie de `editor-check.py --canon`). Usage : apply-canon.py FICHIER.html canon.json
+(sortie de `editor-check.py --canon`). Usage : apply-canon.py FICHIER.html|.md canon.json (pour un .md : premier bloc ```html)
 Le bloc est retrouvé par son block_id ; ses blocs enfants sont inclus dans le remplacement."""
 import json, re, sys
 path, canon = sys.argv[1], sys.argv[2]
-t = open(path, encoding='utf-8').read()
+full = open(path, encoding='utf-8').read()
+md = path.endswith('.md')
+if md:
+    fm = re.search(r'```html\n(.*?)```', full, re.S)
+    t = fm.group(1)
+else:
+    t = full
 n = 0
 for it in json.load(open(canon, encoding='utf-8')):
     if not it['canon'] or it['canon'].startswith('ERREUR'): print('ignoré', it['id']); continue
@@ -20,5 +26,6 @@ for it in json.load(open(canon, encoding='utf-8')):
         else: depth += 1
         if depth == 0: end = x.end(); break
     t = t[:m.start()] + it['canon'].strip() + t[end:]; n += 1
+if md: t = full[:fm.start(1)] + t + full[fm.end(1):]
 open(path, 'w', encoding='utf-8', newline='').write(t)
 print(n, 'blocs remplacés')

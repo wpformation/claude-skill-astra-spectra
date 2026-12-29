@@ -10,6 +10,7 @@ FICHIER : .html (markup brut) ou .md de pattern (premier bloc ```html). Les {{VA
 sont remplacées par des valeurs d'exemple. Sortie JSON : blocs, invalides, motifs.
 """
 import argparse, json, re, sys
+sys.stdout.reconfigure(encoding='utf-8')
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -17,13 +18,14 @@ SAMPLES = {
     'HEADLINE': 'Un titre principal pour la page', 'SUBLINE': 'Une description courte qui présente l\u2019offre en une phrase.',
     'IMAGE': 'IMG', 'LINK': '#', 'LABEL': 'Libellé',
 }
-IMG = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23cbd5e1'/%3E%3Cstop offset='1' stop-color='%2394a3b8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3C/svg%3E"
+IMG = "http://127.0.0.1:9401/ph.svg"  # gabarit gris servi en local : python -m http.server 9401 dans un dossier contenant ph.svg
 
-def extract(path):
+def extract(path, keep=False):
     t = Path(path).read_text(encoding='utf-8')
     if path.endswith('.md'):
         m = re.search(r'```html\n(.*?)```', t, re.S)
         t = m.group(1)
+    if keep: return t
     t = re.sub(r'https?://[^"\s\\)]*\.local/[^"\s\\)]*\.(?:jpg|jpeg|png|webp)', IMG, t)  # images d'un site de dev absent : gabarit gris
     def rep(m):
         k = m.group(1)
@@ -55,6 +57,8 @@ async ([markup, CANON]) => {
     walk(b.innerBlocks||[], depth+1);
   });
   walk(blocks, 0);
+  out.schemas = {};
+  Object.keys(out.names).forEach(n => { const t = wp.blocks.getBlockType(n); if (t) out.schemas[n] = Object.keys(t.attributes); });
   return out;
 }
 """
@@ -62,9 +66,9 @@ async ([markup, CANON]) => {
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('file'); ap.add_argument('--base', default='http://127.0.0.1:9400')
-    ap.add_argument('--shot'); ap.add_argument('--name'); ap.add_argument('--css'); ap.add_argument('--canon', help='fichier JSON où écrire le markup canonique de chaque bloc invalide')
+    ap.add_argument('--shot'); ap.add_argument('--name'); ap.add_argument('--css'); ap.add_argument('--keep', action='store_true', help='garder les {{VARIABLES}} telles quelles (pour --canon)'); ap.add_argument('--canon', help='fichier JSON où écrire le markup canonique de chaque bloc invalide')
     a = ap.parse_args()
-    markup = extract(a.file)
+    markup = extract(a.file, a.keep)
     name = a.name or Path(a.file).stem
     with sync_playwright() as p:
         import os; b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
@@ -77,7 +81,15 @@ def main():
         res = pg.evaluate(JS, [markup, bool(a.canon)])
         if a.canon: Path(a.canon).write_text(json.dumps([{'id': x['id'], 'name': x['name'], 'canon': x['canon']} for x in res['invalid']], ensure_ascii=False, indent=1), encoding='utf-8')
         for x in res['invalid']: x.pop('canon', None)
-        print(json.dumps({'file': a.file, 'blocs': res['total'], 'invalides': len(res['invalid']), 'details': res['invalid'], 'types': res['names']}, ensure_ascii=False, indent=1))
+        ignores = {}
+        for m in re.finditer(r'<!-- wp:([a-z0-9-]+/[a-z0-9-]+) (\{.*?\}) /?-->', markup, re.S):
+            sch = res['schemas'].get(m.group(1))
+            if sch is None: continue
+            try: at = json.loads(m.group(2))
+            except Exception: ignores[m.group(1) + ' ?'] = ['JSON illisible']; continue
+            bad = [k for k in at if k not in sch and k not in ('className',)]
+            if bad: ignores[m.group(1) + ' ' + str(at.get('block_id', ''))] = bad
+        print(json.dumps({'file': a.file, 'blocs': res['total'], 'invalides': len(res['invalid']), 'details': res['invalid'], 'attributs_ignores': ignores, 'types': res['names']}, ensure_ascii=False, indent=1))
         if a.shot:
             Path(a.shot).mkdir(parents=True, exist_ok=True)
             # publier la page via l'éditeur pour la voir côté visiteur
