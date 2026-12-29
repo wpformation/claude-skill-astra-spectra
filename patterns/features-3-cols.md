@@ -8,7 +8,7 @@
 |----------|-------------|---------|
 | `{{SECTION_HEADLINE}}` | Titre de la section | `Pourquoi choisir notre solution` |
 | `{{SECTION_SUBLINE}}` | Sous-titre optionnel | `Tout ce qu'il faut pour réussir` |
-| `circle-check` / `circle-check` / `circle-check` | **Nom court Spectra** (pas FontAwesome). Voir liste ci-dessous. | `rocket`, `lightbulb`, `chart-pie` |
+| icône de chaque carte (par défaut `circle-check`) | Le HTML enregistré d'un info-box contient le svg de l'icône : pour en changer, choisir l'icône dans l'éditeur Spectra (ou remplacer l'attribut `icon` et le svg ensemble). Voir liste ci-dessous. | `rocket`, `lightbulb`, `chart-pie` |
 | `{{F1_TITLE}}` / `{{F2_TITLE}}` / `{{F3_TITLE}}` | Titre H3 | `Rapide` |
 | `{{F1_DESC}}` / `{{F2_DESC}}` / `{{F3_DESC}}` | Description | `Page draft en 2 minutes maximum.` |
 
