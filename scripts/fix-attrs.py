@@ -2,7 +2,9 @@
 """Renomme dans un markup (.html ou premier ```html d'un .md) les attributs inventés en
 attributs réels de Spectra 2.20 (schéma relevé dans l'éditeur). Usage : fix-attrs.py FICHIER
 Affiche les renommages ; `editor-check.py --keep` liste ce qui reste ignoré."""
-import json, re, sys
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _tpl import protect, restore
 
 def corners(prefix_from, prefix_to, suffix_from='', suffix_to=''):
     m = {}
@@ -31,6 +33,15 @@ img = corners('borderRadius', 'imageBorder', '', 'Radius')
 img.update({'boxShadowColor': 'imageBoxShadowColor', 'boxShadowVOffset': 'imageBoxShadowVOffset', 'boxShadowHOffset': 'imageBoxShadowHOffset',
             'boxShadowBlur': 'imageBoxShadowBlur', 'boxShadowSpread': 'imageBoxShadowSpread'})
 RN['uagb/image'] = img
+ib = {'headingTitle': 'infoBoxTitle', 'headingFontWeight': 'headFontWeight', 'subHeadingFontWeight': 'subHeadFontWeight',
+      'subHeadingLetterSpacing': 'subHeadLetterSpacing', 'iconBgColor': 'iconBackgroundColor', 'separatorWidth': 'seperatorWidth',
+      'descColor': 'subHeadingColor', 'iconBgHoverColor': 'iconBackgroundHoverColor'}
+for d, sfx in (('Desktop', ''), ('Tablet', 'Tablet'), ('Mobile', 'Mobile')):
+    ib[f'headingFontSize{d}'] = f'headFontSize{sfx}'; ib[f'headingLineHeight{d}'] = f'headLineHeight{sfx}'
+    ib[f'subHeadingFontSize{d}'] = f'subHeadFontSize{sfx}'; ib[f'subHeadingLineHeight{d}'] = f'subHeadLineHeight{sfx}'
+    ib[f'descFontSize{d}'] = f'subHeadFontSize{sfx}'; ib[f'descLineHeight{d}'] = f'subHeadLineHeight{sfx}'
+    ib[f'iconSize{d}'] = f'iconSize{sfx}'
+RN['uagb/info-box'] = ib
 RN['uagb/icon-list'] = {'label_color': 'labelColor', 'icon_color': 'iconColor'}
 
 # Blocs dont le CSS vise un identifiant d'ancien format (#uagb-adv-heading-...) tant que classMigrate n'est pas vrai
@@ -43,7 +54,47 @@ NEEDS_TRUE = {
     'uagb/buttons': ['classMigrate', 'childMigrate'],
 }
 
+CARD_KEYS = re.compile(r'^(backgroundColor|containerPadding(Top|Bottom|Left|Right)(Desktop|Tablet|Mobile)|borderRadius(TopLeft|TopRight|BottomLeft|BottomRight)|boxShadow\w+|width(Desktop|Tablet|Mobile)|widthType(Desktop|Tablet|Mobile)|border(Style|Color|(Top|Right|Bottom|Left)Width))$')
+
+def wrap_cards(text, report):
+    """uagb/info-box n'a ni fond, ni ombre, ni largeur : ces réglages passent sur un conteneur qui l'enveloppe."""
+    out, pos = [], 0
+    for m in re.finditer(r'<!-- wp:uagb/info-box (\{.*?\}) -->', text, re.S):
+        try: at = json.loads(m.group(1))
+        except Exception: continue
+        card = {k: v for k, v in at.items() if CARD_KEYS.match(k)}
+        if not card: continue
+        end = text.index('<!-- /wp:uagb/info-box -->', m.end()) + len('<!-- /wp:uagb/info-box -->')
+        rest = {k: v for k, v in at.items() if k not in card}
+        cid = str(at.get('block_id', 'x')) + '-card'
+        c = {'block_id': cid, 'variationSelected': True, 'contentWidth': 'boxed', 'directionDesktop': 'column', 'alignItemsDesktop': 'flex-start'}
+        for k, v in card.items():
+            nk = k
+            if k.startswith('containerPadding'):
+                mm = re.match(r'containerPadding(Top|Bottom|Left|Right)(Desktop|Tablet|Mobile)', k); nk = f'{mm.group(1).lower()}Padding{mm.group(2)}'
+            elif k.startswith('widthType'): nk = 'widthType' if k.endswith('Desktop') else k
+            elif k == 'widthDesktop': nk = 'widthDesktop'
+            elif k.startswith('borderRadius'): nk = 'containerBorder' + k[len('borderRadius'):] + 'Radius'
+            elif k in ('borderStyle', 'borderColor'): nk = 'containerB' + k[1:]
+            elif re.match(r'border(Top|Right|Bottom|Left)Width$', k): nk = 'containerB' + k[1:]
+            c[nk] = v
+        if 'backgroundColor' in c: c['backgroundType'] = 'color'
+        j = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+        out.append(text[pos:m.start()])
+        out.append('<!-- wp:uagb/container %s -->\n<div class="wp-block-uagb-container uagb-block-%s">' % (j(c), cid))
+        out.append('<!-- wp:uagb/info-box %s -->' % j(rest) + text[m.end():end])
+        out.append('</div>\n<!-- /wp:uagb/container -->')
+        pos = end
+        report.append(f'uagb/info-box {at.get("block_id")}: fond, ombre, largeur -> conteneur {cid}')
+    out.append(text[pos:])
+    return ''.join(out)
+
 def fix(text, report):
+    text, names = protect(text)
+    text = wrap_cards(text, report)
+    return restore(_fix(text, report), names)
+
+def _fix(text, report):
     def sub(m):
         name, raw, end = m.group(1), m.group(2), m.group(3)
         table = RN.get(name, {})

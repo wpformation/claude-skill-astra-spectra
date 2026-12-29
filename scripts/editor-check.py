@@ -9,7 +9,9 @@ Usage (WordPress local avec Astra + Spectra, connexion automatique) :
 FICHIER : .html (markup brut) ou .md de pattern (premier bloc ```html). Les {{VARIABLES}}
 sont remplacées par des valeurs d'exemple. Sortie JSON : blocs, invalides, motifs.
 """
-import argparse, json, re, sys
+import argparse, json, re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _tpl import protect, restore
 sys.stdout.reconfigure(encoding='utf-8')
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -25,15 +27,18 @@ def extract(path, keep=False):
     if path.endswith('.md'):
         m = re.search(r'```html\n(.*?)```', t, re.S)
         t = m.group(1)
-    if keep: return t
+    if keep: return protect(t)
+    t, _ = protect(t)
     t = re.sub(r'https?://[^"\s\\)]*\.local/[^"\s\\)]*\.(?:jpg|jpeg|png|webp)', IMG, t)  # images d'un site de dev absent : gabarit gris
     def rep(m):
         k = m.group(1)
         if 'URL' in k and ('IMAGE' in k or 'IMG' in k or 'PHOTO' in k or 'BG' in k or 'AVATAR' in k): return IMG
         if 'URL' in k or 'LINK' in k: return '#'
+        if 'ICON' in k: return 'circle-check'
         if 'ALT' in k: return 'Illustration'
         if k in SAMPLES: return SAMPLES[k]
         return 'Texte ' + k.lower().replace('_', ' ')
+    t = t.replace('{slug}', 'demo')
     return re.sub(r'\{\{([A-Z0-9_]+)\}\}', rep, t)
 
 JS = r"""
@@ -68,7 +73,7 @@ def main():
     ap.add_argument('file'); ap.add_argument('--base', default='http://127.0.0.1:9400')
     ap.add_argument('--shot'); ap.add_argument('--name'); ap.add_argument('--css'); ap.add_argument('--keep', action='store_true', help='garder les {{VARIABLES}} telles quelles (pour --canon)'); ap.add_argument('--canon', help='fichier JSON où écrire le markup canonique de chaque bloc invalide')
     a = ap.parse_args()
-    markup = extract(a.file, a.keep)
+    markup, names = (lambda r: r if isinstance(r, tuple) else (r, []))(extract(a.file, a.keep))
     name = a.name or Path(a.file).stem
     with sync_playwright() as p:
         import os; b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
@@ -79,7 +84,7 @@ def main():
             pg.evaluate("wp.data.dispatch('core/preferences').set('core/edit-post','welcomeGuide',false)")
         except Exception: pass
         res = pg.evaluate(JS, [markup, bool(a.canon)])
-        if a.canon: Path(a.canon).write_text(json.dumps([{'id': x['id'], 'name': x['name'], 'canon': x['canon']} for x in res['invalid']], ensure_ascii=False, indent=1), encoding='utf-8')
+        if a.canon: Path(a.canon).write_text(json.dumps([{'id': x['id'], 'name': x['name'], 'canon': restore(x['canon'] or '', names)} for x in res['invalid']], ensure_ascii=False, indent=1), encoding='utf-8')
         for x in res['invalid']: x.pop('canon', None)
         ignores = {}
         for m in re.finditer(r'<!-- wp:([a-z0-9-]+/[a-z0-9-]+) (\{.*?\}) /?-->', markup, re.S):
@@ -105,7 +110,8 @@ def main():
             for w, h, tag in ((1440, 900, 'desktop'), (390, 844, 'mobile')):
                 pg.set_viewport_size({'width': w, 'height': h})
                 pg.goto(r, wait_until='networkidle'); pg.wait_for_timeout(1000)
-                pg.screenshot(path=f'{a.shot}/{name}-{tag}.png', full_page=True)
+                el = pg.query_selector('.entry-content')
+                (el or pg).screenshot(path=f'{a.shot}/{name}-{tag}.png') if el else pg.screenshot(path=f'{a.shot}/{name}-{tag}.png', full_page=True)
             print('frontend:', r)
         b.close()
 main()
