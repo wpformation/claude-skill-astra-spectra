@@ -702,6 +702,11 @@ Tu lis le bon doc, tu appliques, tu screenshootes, tu valides.
 
 ## [Unreleased]
 
+### Corrigé (29/12/2026, sans changement de version)
+- `examples/landing-formation-complete-markup.html` : boutons aux attributs lus par Spectra, 7 blocs invalides corrigés (72 blocs, 0 invalide).
+- Patterns `hero-cta-split`, `pricing-3-tiers`, `cta-banner-fullwidth`, `features-3-cols`, `faq-accordion`, `tabs-section`, `testimonials-grid`, `team-grid`, `hero-image-overlay` : 0 bloc invalide dans l'éditeur, attributs réels de Spectra 2.20, `classMigrate`, dégradé par `gradientValue`.
+- Quirk 26, outils `scripts/editor-check.py`, `fix-attrs.py`, `apply-canon.py`, `fix-pattern.sh`, `_tpl.py`, table `spectra-attr-map.json`.
+
 ### Corrigé le 23/12/2026 : outils en retard sur les références
 
 - `scripts/post-page-via-rest.php` envoie les métas Astra quand le HTML du contenu a un H1 : plus de double H1. Un H1 cité dans un commentaire ne compte pas. Nouvelle option `--astra-layout=auto|hero|none`, et champ `astra_meta.status` dans la sortie (`ok`, `ignored`, `not_sent`).

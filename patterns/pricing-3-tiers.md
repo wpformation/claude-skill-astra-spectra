@@ -15,9 +15,9 @@
 | `{{T1_CTA}}` / `{{T2_CTA}}` / `{{T3_CTA}}` | Texte CTA |
 | `{{T1_LINK}}` / `{{T2_LINK}}` / `{{T3_LINK}}` | URL CTA |
 
-## Règle critique pour les icônes (corrigée v0.8.2)
+## Règle critique pour les icônes (corrigée le 29/12/2026)
 
-Comme pour `features-3-cols.md`, le pattern ne met PAS de `<svg>` dans le HTML rendu de `uagb/icon-list-child`. Spectra rend l'icône check via SVG inline généré dynamiquement à partir de `"icon":"check"` dans les attrs JSON. Le HTML écrit dans le pattern doit donc rester minimal (juste `<span class="uagb-icon-list-label">`), sans `<span class="uagb-icon-list-source"><svg></svg></span>`.
+Le HTML enregistré d'un `uagb/icon-list-child` (et d'un `uagb/info-box`) contient le `<svg>` de l'icône : sans lui, l'éditeur déclare le bloc invalide. Le pattern embarque donc le svg de l'icône `check`. Pour une autre icône, la choisir dans l'éditeur Spectra, qui réécrit l'attribut et le svg ensemble.
 
 ## Règle critique pour les block_id de features
 
