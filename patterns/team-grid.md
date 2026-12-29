@@ -28,21 +28,33 @@ Pour les **photos d'équipe** (qui nécessitent un upload media library) et les 
 
 <!-- wp:uagb/container {"block_id":"team-row","variationSelected":true,"contentWidth":"boxed","directionDesktop":"row","alignItemsDesktop":"stretch","justifyContentDesktop":"space-between","columnGapDesktop":32,"rowGapDesktop":32,"directionTablet":"column","rowGapTablet":24} -->
 <div class="wp-block-uagb-container uagb-block-team-row"><!-- wp:uagb/container {"block_id":"team-member-1-card","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","backgroundColor":"#ffffff","topPaddingDesktop":32,"bottomPaddingDesktop":32,"leftPaddingDesktop":24,"rightPaddingDesktop":24,"containerBorderTopLeftRadius":12,"containerBorderTopRightRadius":12,"containerBorderBottomLeftRadius":12,"containerBorderBottomRightRadius":12,"widthDesktop":33.33,"widthType":"%","widthTablet":100,"widthTypeTablet":"%","backgroundType":"color"} -->
-<div class="wp-block-uagb-container uagb-block-team-member-1-card"><!-- wp:uagb/info-box {"classMigrate":true,"headingColor":"var(\u002d\u002dast-global-color-2)","subHeadingColor":"var(\u002d\u002dast-global-color-0)","headFontSize":20,"subHeadFontSize":14,"subHeadLetterSpacing":0.5,"block_id":"team-member-1","showIcon":false} -->
-<div class="wp-block-uagb-info-box uagb-block-team-member-1 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">{{M1_NAME}}</h3></div><p class="uagb-ifb-desc">{{M1_BIO}}</p></div></div>
-<!-- /wp:uagb/info-box --></div>
+<div class="wp-block-uagb-container uagb-block-team-member-1-card"><!-- wp:uagb/advanced-heading {"block_id":"team-member-1","headingTag":"h3","headingTitle":"{{M1_NAME}}","headingDesc":"{{M1_ROLE}}","headingDescToggle":true,"classMigrate":true,"headingAlign":"center","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-0)","headFontSize":20,"headFontWeight":700,"subHeadFontSize":14,"subHeadFontWeight":600} -->
+<div class="wp-block-uagb-advanced-heading uagb-block-team-member-1"><h3 class="uagb-heading-text">{{M1_NAME}}</h3><p class="uagb-desc-text">{{M1_ROLE}}</p></div>
+<!-- /wp:uagb/advanced-heading -->
+
+<!-- wp:paragraph {"align":"center","textColor":"ast-global-color-3","fontSize":"small"} -->
+<p class="has-text-align-center has-ast-global-color-3-color has-text-color has-small-font-size">{{M1_BIO}}</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:uagb/container -->
 
 <!-- wp:uagb/container {"block_id":"team-member-2-card","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","backgroundColor":"#ffffff","topPaddingDesktop":32,"bottomPaddingDesktop":32,"leftPaddingDesktop":24,"rightPaddingDesktop":24,"containerBorderTopLeftRadius":12,"containerBorderTopRightRadius":12,"containerBorderBottomLeftRadius":12,"containerBorderBottomRightRadius":12,"widthDesktop":33.33,"widthType":"%","widthTablet":100,"widthTypeTablet":"%","backgroundType":"color"} -->
-<div class="wp-block-uagb-container uagb-block-team-member-2-card"><!-- wp:uagb/info-box {"classMigrate":true,"headingColor":"var(\u002d\u002dast-global-color-2)","subHeadingColor":"var(\u002d\u002dast-global-color-0)","headFontSize":20,"subHeadFontSize":14,"subHeadLetterSpacing":0.5,"block_id":"team-member-2","showIcon":false} -->
-<div class="wp-block-uagb-info-box uagb-block-team-member-2 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">{{M2_NAME}}</h3></div><p class="uagb-ifb-desc">{{M2_BIO}}</p></div></div>
-<!-- /wp:uagb/info-box --></div>
+<div class="wp-block-uagb-container uagb-block-team-member-2-card"><!-- wp:uagb/advanced-heading {"block_id":"team-member-2","headingTag":"h3","headingTitle":"{{M2_NAME}}","headingDesc":"{{M2_ROLE}}","headingDescToggle":true,"classMigrate":true,"headingAlign":"center","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-0)","headFontSize":20,"headFontWeight":700,"subHeadFontSize":14,"subHeadFontWeight":600} -->
+<div class="wp-block-uagb-advanced-heading uagb-block-team-member-2"><h3 class="uagb-heading-text">{{M2_NAME}}</h3><p class="uagb-desc-text">{{M2_ROLE}}</p></div>
+<!-- /wp:uagb/advanced-heading -->
+
+<!-- wp:paragraph {"align":"center","textColor":"ast-global-color-3","fontSize":"small"} -->
+<p class="has-text-align-center has-ast-global-color-3-color has-text-color has-small-font-size">{{M2_BIO}}</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:uagb/container -->
 
 <!-- wp:uagb/container {"block_id":"team-member-3-card","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","backgroundColor":"#ffffff","topPaddingDesktop":32,"bottomPaddingDesktop":32,"leftPaddingDesktop":24,"rightPaddingDesktop":24,"containerBorderTopLeftRadius":12,"containerBorderTopRightRadius":12,"containerBorderBottomLeftRadius":12,"containerBorderBottomRightRadius":12,"widthDesktop":33.33,"widthType":"%","widthTablet":100,"widthTypeTablet":"%","backgroundType":"color"} -->
-<div class="wp-block-uagb-container uagb-block-team-member-3-card"><!-- wp:uagb/info-box {"classMigrate":true,"headingColor":"var(\u002d\u002dast-global-color-2)","subHeadingColor":"var(\u002d\u002dast-global-color-0)","headFontSize":20,"subHeadFontSize":14,"subHeadLetterSpacing":0.5,"block_id":"team-member-3","showIcon":false} -->
-<div class="wp-block-uagb-info-box uagb-block-team-member-3 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top"><div class="uagb-ifb-content"><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">{{M3_NAME}}</h3></div><p class="uagb-ifb-desc">{{M3_BIO}}</p></div></div>
-<!-- /wp:uagb/info-box --></div>
+<div class="wp-block-uagb-container uagb-block-team-member-3-card"><!-- wp:uagb/advanced-heading {"block_id":"team-member-3","headingTag":"h3","headingTitle":"{{M3_NAME}}","headingDesc":"{{M3_ROLE}}","headingDescToggle":true,"classMigrate":true,"headingAlign":"center","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-0)","headFontSize":20,"headFontWeight":700,"subHeadFontSize":14,"subHeadFontWeight":600} -->
+<div class="wp-block-uagb-advanced-heading uagb-block-team-member-3"><h3 class="uagb-heading-text">{{M3_NAME}}</h3><p class="uagb-desc-text">{{M3_ROLE}}</p></div>
+<!-- /wp:uagb/advanced-heading -->
+
+<!-- wp:paragraph {"align":"center","textColor":"ast-global-color-3","fontSize":"small"} -->
+<p class="has-text-align-center has-ast-global-color-3-color has-text-color has-small-font-size">{{M3_BIO}}</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:uagb/container --></div>
 <!-- /wp:uagb/container --></div>
 <!-- /wp:uagb/container -->

@@ -14,13 +14,13 @@
 
 ## Règle critique pour les icônes
 
-Spectra **n'utilise pas** FontAwesome via `<i class="fa-...">`. Il a sa propre lib d'icônes qui rend des SVG inline. Le pattern :
+Spectra **n'utilise pas** FontAwesome via `<i class="fa-...">`. Il a sa propre lib d'icônes qui rend des SVG inline. Mesuré dans l'éditeur (Spectra 2.20.11, 29/12/2026) :
 
-1. Met le **nom court** (ex `"icon":"rocket"`) dans l'attribut JSON
-2. Laisse le HTML rendu **sans bloc `<i>` ni `<span class="uagb-icon">`**
-3. À l'édition Gutenberg, Spectra re-génère l'icône SVG depuis l'attribut JSON
+1. L'attribut `icon` (nom court, ex. `"rocket"`) ne suffit pas : le HTML enregistré d'un `uagb/info-box` **doit contenir le `<svg>`** de l'icône, dans `<div class="uagb-ifb-icon-wrap">`. Sans lui, l'éditeur déclare le bloc invalide.
+2. Le pattern embarque le svg de l'icône par défaut `circle-check`. Pour une autre icône, la choisir dans l'éditeur Spectra, qui réécrit l'attribut et le svg ensemble ; changer seulement le nom ne change rien.
+3. Aucune balise `<i class="fa-...">` : elle rendrait le bloc invalide.
 
-**Si tu mets un `<i class="fa-...">` dans le HTML, Gutenberg affichera un warning « invalid content »** parce que le HTML re-rendu par Spectra ne contient pas cette balise.
+Voir `references/spectra-attributes-quirks.md`, quirk 26.
 
 ### Noms courts d'icônes Spectra utilisables
 

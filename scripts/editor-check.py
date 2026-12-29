@@ -16,6 +16,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+NUM_SAMPLES = {'OVERLAY_OPACITY': '0.7'}
 SAMPLES = {
     'HEADLINE': 'Un titre principal pour la page', 'SUBLINE': 'Une description courte qui présente l\u2019offre en une phrase.',
     'IMAGE': 'IMG', 'LINK': '#', 'LABEL': 'Libellé',
@@ -28,7 +29,10 @@ def extract(path, keep=False):
         m = re.search(r'```html\n(.*?)```', t, re.S)
         t = m.group(1)
     if keep: return protect(t)
-    t, _ = protect(t)
+    t, nums = protect(t)
+    from _tpl import _BASE
+    for i, n in enumerate(nums, 1):  # variable numérique non guillemetée : valeur d'exemple réaliste plutôt que la sentinelle
+        if n in NUM_SAMPLES: t = t.replace(str(_BASE + i), NUM_SAMPLES[n])
     t = re.sub(r'https?://[^"\s\\)]*\.local/[^"\s\\)]*\.(?:jpg|jpeg|png|webp)', IMG, t)  # images d'un site de dev absent : gabarit gris
     def rep(m):
         k = m.group(1)
