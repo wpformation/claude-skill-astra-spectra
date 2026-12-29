@@ -28,6 +28,7 @@ for it in json.load(open(canon, encoding='utf-8')):
     if not it['canon'] or it['canon'].startswith('ERREUR'): print('ignoré', it['id']); continue
     name = re.escape(it['name'].replace('core/', ''))
     name = re.escape(it['name'][5:] if it['name'].startswith('core/') else it['name'])
+    if not it.get('id'): print('SANS block_id', name); continue
     m = re.search(r'<!-- wp:%s \{[^\n]*?"block_id":"%s"' % (name, re.escape(it['id'])), t)
     if not m: print('introuvable', it['id']); continue
     tok = re.compile(r'<!-- (/?)wp:%s(?=[\s/])(.*?)(/?)-->' % name, re.S)

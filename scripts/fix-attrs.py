@@ -43,6 +43,12 @@ for d, sfx in (('Desktop', ''), ('Tablet', 'Tablet'), ('Mobile', 'Mobile')):
     ib[f'iconSize{d}'] = f'iconSize{sfx}'
 RN['uagb/info-box'] = ib
 RN['uagb/icon-list'] = {'label_color': 'labelColor', 'icon_color': 'iconColor'}
+# Correspondances établies par comparaison avec le schéma réel de Spectra 2.20 (scripts/spectra-attr-map.json)
+import os
+_m = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'spectra-attr-map.json')
+if os.path.exists(_m):
+    for _b, _t in json.load(open(_m, encoding='utf-8')).items():
+        for _k, _v in _t.items(): RN.setdefault(_b, {}).setdefault(_k, _v)
 
 # Blocs dont le CSS vise un identifiant d'ancien format (#uagb-adv-heading-...) tant que classMigrate n'est pas vrai
 # (includes/blocks/*/frontend.css.php, Spectra 2.20) : sans lui, taille, couleur et alignement ne s'appliquent pas.
