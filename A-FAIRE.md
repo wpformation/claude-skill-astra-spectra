@@ -1,6 +1,6 @@
 # À faire : claude-skill-astra-spectra
 
-Mis à jour le 24/12/2026 par Claude Code (contrôle d'`inheritFromTheme` sur les boutons). Ce fichier est chargé à l'ouverture de chaque session : les points datés échus ou à 7 jours sont signalés dans la première réponse. Un point par ligne ; le détail reste dans l'issue, la pull request ou le document lié.
+Mis à jour le 29/12/2026 par Claude Code (contrôle en éditeur des patterns). Ce fichier est chargé à l'ouverture de chaque session : les points datés échus ou à 7 jours sont signalés dans la première réponse. Un point par ligne ; le détail reste dans l'issue, la pull request ou le document lié.
 
 ## Attend Fabrice
 
@@ -8,8 +8,7 @@ Mis à jour le 24/12/2026 par Claude Code (contrôle d'`inheritFromTheme` sur le
 ## Travail des agents
 
 - [ ] Liste « TODO avant v1.0 », 5 cases encore ouvertes : 27 captures des 9 patterns sur 3 palettes, 9 captures des 3 templates, régression visuelle en GitHub Actions, fixtures `_palettes/*.json` (1 faite sur 4) et `tested-on-palettes` (3 patterns sur 35, 1 palette). Les 2 dernières attendent des captures sous Astra, sur un site neuf et un ancien, car l'ordre des couleurs a changé en Astra 4.8.9 ; la capture « astra-default » est en fait sous Twenty Twenty-Five. Pas d'étiquette v1.0 avant qu'elles soient toutes cochées (version actuelle : 1.0-rc6 du 02/05/2026). Lien : `screenshots/README.md`.
-- [ ] Patterns `hero-cta-split`, `pricing-3-tiers` et `cta-banner-fullwidth` : boutons corrigés le 23/12/2026, mais titres, images et listes à icônes restent à revoir. Constaté en rendu réel (Astra 4.14.5, Spectra 2.20.10) : titres sans leur alignement centré, dégradé du bandeau sans les couleurs de la palette, 21 blocs sur 44 déclarés invalides par l'éditeur. Passer ensuite les autres patterns au même essai.
-- [ ] `examples/landing-formation-complete-markup.html` : ses 4 boutons emploient `paddingBtn*` et `fontSize`, que Spectra ne lit pas (`scripts/pre-flight-check.php`, QUIRK-17). À renommer, puis à recapturer, car cet exemple sert de preuve à `landing-formation-complete`.
+- [ ] Patterns encore à l'origine après la passe du 29/12/2026 (`scripts/fix-pattern.sh` les dégrade : perte de contenu ou d'attributs réels ; à refaire à la main avec `scripts/gen-block.py`, comme tabs-section) : about-story-split, countdown-launch, features-numbered, forms, stats-counters, stats-bar-editorial, testimonials-cards, how-to-steps, icon-list, slider-carousel, social-share, image-gallery, modal, popup-builder, review-product, marketing-buttons, table-of-contents, inline-notice, lottie, star-rating, google-maps, article-content-rich, templates. Trois patterns visent des blocs absents de Spectra 2.20.11 (`uagb/post`, `uagb/post-masonry`, `uagb/timeline`, `uagb/price-list`) : post-display, timeline-vertical et price-list sont « verts » à tort (blocs `core/missing`) ; équivalents réels : `uagb/post-grid`, `uagb/content-timeline`. Lien : `references/spectra-attributes-quirks.md`, quirk 26.
 
 ## Sans échéance
 

@@ -1,0 +1,197 @@
+{
+ "uagb/info-box": {
+  "headingTitle": "infoBoxTitle",
+  "headingFontSizeDesktop": "headFontSize",
+  "headingFontSizeTablet": "headFontSizeTablet",
+  "headingFontSizeMobile": "headFontSizeMobile",
+  "headingFontWeight": "headFontWeight",
+  "headingLineHeightDesktop": "headLineHeight",
+  "separatorWidth": "seperatorWidth",
+  "descFontSizeDesktop": "subHeadFontSize",
+  "descFontSizeTablet": "subHeadFontSizeTablet",
+  "descFontSizeMobile": "subHeadFontSizeMobile",
+  "descLineHeightDesktop": "subHeadLineHeight",
+  "descColor": "subHeadingColor",
+  "subHeadingFontSizeDesktop": "subHeadFontSize",
+  "subHeadingFontSizeTablet": "subHeadFontSizeTablet",
+  "subHeadingFontSizeMobile": "subHeadFontSizeMobile",
+  "subHeadingFontSizeType": "subHeadFontSizeType",
+  "subHeadingFontWeight": "subHeadFontWeight",
+  "subHeadingLetterSpacing": "subHeadLetterSpacing",
+  "subHeadingTopSpacing": "subHeadTopMargin",
+  "subHeadingBottomSpacing": "subHeadSpace",
+  "subHeadingLineHeightDesktop": "subHeadLineHeight",
+  "borderRadiusTopLeft": "infoboxBorderTopLeftRadius",
+  "borderRadiusTopRight": "infoboxBorderTopRightRadius",
+  "borderRadiusBottomLeft": "infoboxBorderBottomLeftRadius",
+  "borderRadiusBottomRight": "infoboxBorderBottomRightRadius",
+  "borderStyle": "infoboxBorderStyle",
+  "borderLeftWidth": "infoboxBorderLeftWidth",
+  "borderColor": "infoboxBorderColor",
+  "iconBgColor": "iconBackgroundColor",
+  "iconSizeDesktop": "iconSize"
+ },
+ "uagb/table-of-contents": {
+  "tColor": "linkColor",
+  "containerPaddingTop": "topPadding",
+  "containerPaddingBottom": "bottomPadding",
+  "containerPaddingLeft": "leftPadding",
+  "containerPaddingRight": "rightPadding",
+  "headingFontSizeDesktop": "headingFontSize",
+  "fontSizeDesktop": "fontSize",
+  "leftPaddingDesktop": "leftPadding",
+  "rightPaddingDesktop": "rightPadding",
+  "topPaddingDesktop": "topPadding",
+  "bottomPaddingDesktop": "bottomPadding",
+  "borderTopLeftRadius": "overallBorderTopLeftRadius",
+  "borderTopRightRadius": "overallBorderTopRightRadius",
+  "borderBottomLeftRadius": "overallBorderBottomLeftRadius",
+  "borderBottomRightRadius": "overallBorderBottomRightRadius"
+ },
+ "uagb/inline-notice": {
+  "noticeBgColor": "contentBgColor",
+  "contentColor": "textColor",
+  "headingColor": "titleColor",
+  "containerPaddingTop": "contentTopPadding",
+  "containerPaddingBottom": "contentBottomPadding",
+  "containerPaddingLeft": "contentLeftPadding",
+  "containerPaddingRight": "contentRightPadding",
+  "closeIcon": "icon",
+  "mainTitleColor": "titleColor",
+  "mainDescColor": "textColor",
+  "mainTitleFontSizeDesktop": "titleFontSize",
+  "mainTitleFontWeight": "titleFontWeight",
+  "mainDescFontSizeDesktop": "descFontSize",
+  "mainDescLineHeightDesktop": "descLineHeight",
+  "mainContentVrPadding": "contentVrPadding",
+  "mainContentHrPadding": "contentHrPadding",
+  "borderLeftWidth": "highlightWidth",
+  "borderColor": "noticeColor"
+ },
+ "uagb/faq": {
+  "headingColor": "questionTextColor",
+  "answerColor": "answerTextColor",
+  "headingFontSize": "questionFontSize",
+  "headingFontWeight": "questionFontWeight",
+  "headingAlign": "align",
+  "questionBgColor": "questionTextBgColor",
+  "questionActiveBgColor": "questionTextActiveBgColor",
+  "questionPaddingDesktop": "vquestionPaddingDesktop, hquestionPaddingDesktop",
+  "answerPaddingDesktop": "vanswerPaddingDesktop, hanswerPaddingDesktop",
+  "rowGap": "rowsGap",
+  "loadGoogleFonts": "questionloadGoogleFonts, answerloadGoogleFonts"
+ },
+ "uagb/countdown": {
+  "separator": "separatorType",
+  "label_color": "labelColor",
+  "digit_color": "digitColor",
+  "background": "boxBgColor",
+  "boxBorderRadius": "boxBorderTopLeftRadius, boxBorderTopRightRadius, boxBorderBottomLeftRadius, boxBorderBottomRightRadius",
+  "boxBoxShadowColor": "boxShadowColor",
+  "boxBoxShadowVOffset": "boxShadowVOffset",
+  "boxBoxShadowBlur": "boxShadowBlur",
+  "timerLabelStyle": "labelDays, labelHours, labelMinutes, labelSeconds"
+ },
+ "uagb/forms": {
+  "formstyling": "formStyle",
+  "successMessage": "confirmationMessage",
+  "afterSubmitBehaviour": "confirmationType",
+  "buttonText": "submitButtonText",
+  "buttonAlignment": "buttonAlign",
+  "submitTextHoverColor": "submitColorHover",
+  "submitBgHoverColor": "submitBgColorHover",
+  "submitFontSize": "submitTextFontSize",
+  "submitFontWeight": "submitTextFontWeight",
+  "submitPaddingTopBottom": "vPaddingSubmit",
+  "submitPaddingLeftRight": "hPaddingSubmit",
+  "submitBorderRadius": "submitborderRadius",
+  "borderRadiusField": "inputborderRadius",
+  "borderColorField": "inputborderColor"
+ },
+ "uagb/forms-name": {
+  "label": "name",
+  "required": "nameRequired"
+ },
+ "uagb/forms-email": {
+  "label": "name"
+ },
+ "uagb/forms-textarea": {
+  "label": "textareaName",
+  "required": "textareaRequired"
+ },
+ "uagb/forms-hidden": {
+  "name": "hidden_field_name",
+  "value": "hidden_field_value"
+ },
+ "uagb/how-to": {
+  "mainImage": "mainimage",
+  "timeISO": "timeInHours",
+  "currency": "currencyType",
+  "showSupplies": "showMaterials",
+  "suppliesHeading": "materialTitle",
+  "toolsHeading": "toolsTitle",
+  "stepsHeading": "stepsTitle",
+  "supplies": "materials"
+ },
+ "uagb/marketing-button": {
+  "prefixText": "prefix",
+  "title": "heading",
+  "iconSize": "iconFontSize",
+  "borderRadiusUnit": "btnBorderRadiusUnit",
+  "color": "titleColor",
+  "background": "backgroundColor",
+  "hColor": "titleHoverColor",
+  "hBackground": "backgroundHoverColor",
+  "prefixSpace": "titleSpace",
+  "prefixFontSizeDesktop": "prefixFontSize",
+  "titleFontSizeDesktop": "titleFontSize",
+  "letterSpacing": "titleLetterSpacing"
+ },
+ "uagb/review": {
+  "mainTitle": "rTitle",
+  "datePublish": "datepublish",
+  "showCta": "enableCTA",
+  "ctaText": "callToActionText"
+ },
+ "uagb/slider": {
+  "infinite": "infiniteLoop",
+  "arrowDots": "displayArrows, displayDots",
+  "arrowBorderColor": "slider-arrowBorderColor",
+  "arrowBorderWidth": "slider-arrowBorderTopWidth, slider-arrowBorderRightWidth, slider-arrowBorderBottomWidth, slider-arrowBorderLeftWidth",
+  "arrowBorderRadius": "slider-arrowBorderTopLeftRadius, slider-arrowBorderTopRightRadius, slider-arrowBorderBottomLeftRadius, slider-arrowBorderBottomRightRadius",
+  "transitionDuration": "transitionSpeed",
+  "pauseOnHover": "pauseOn"
+ },
+ "uagb/social-share-child": {
+  "color": "icon_color",
+  "background": "icon_bg_color",
+  "hoverColor": "icon_hover_color",
+  "hoverBackground": "icon_bg_hover_color"
+ },
+ "uagb/counter": {
+  "headingTitle": "heading"
+ },
+ "uagb/tabs": {
+  "tabsStyle": "tabsStyleD",
+  "defaultTab": "tabActive",
+  "tabActiveColor": "activeTabTextColor",
+  "tabActiveBgColor": "activeTabBgColor",
+  "tabInactiveColor": "headerTextColor",
+  "tabInactiveBgColor": "headerBgColor",
+  "tabsContentBgColor": "bodyBgColor",
+  "tabBorderRadius": "borderRadius",
+  "tabFontSize": "titleFontSize",
+  "tabFontWeight": "titleFontWeight",
+  "tabPaddingTop": "tabTitleTopPadding",
+  "tabPaddingBottom": "tabTitleBottomPadding",
+  "tabPaddingLeft": "tabTitleLeftPadding",
+  "tabPaddingRight": "tabTitleRightPadding",
+  "contentPaddingTop": "tabBodyTopPadding",
+  "contentPaddingBottom": "tabBodyBottomPadding",
+  "contentPaddingLeft": "tabBodyLeftPadding",
+  "contentPaddingRight": "tabBodyRightPadding"
+ },
+ "uagb/tabs-child": {
+  "title": "header"
+ }
+}

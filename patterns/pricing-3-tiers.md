@@ -15,9 +15,9 @@
 | `{{T1_CTA}}` / `{{T2_CTA}}` / `{{T3_CTA}}` | Texte CTA |
 | `{{T1_LINK}}` / `{{T2_LINK}}` / `{{T3_LINK}}` | URL CTA |
 
-## Règle critique pour les icônes (corrigée v0.8.2)
+## Règle critique pour les icônes (corrigée le 29/12/2026)
 
-Comme pour `features-3-cols.md`, le pattern ne met PAS de `<svg>` dans le HTML rendu de `uagb/icon-list-child`. Spectra rend l'icône check via SVG inline généré dynamiquement à partir de `"icon":"check"` dans les attrs JSON. Le HTML écrit dans le pattern doit donc rester minimal (juste `<span class="uagb-icon-list-label">`), sans `<span class="uagb-icon-list-source"><svg></svg></span>`.
+Le HTML enregistré d'un `uagb/icon-list-child` (et d'un `uagb/info-box`) contient le `<svg>` de l'icône : sans lui, l'éditeur déclare le bloc invalide. Le pattern embarque donc le svg de l'icône `check`. Pour une autre icône, la choisir dans l'éditeur Spectra, qui réécrit l'attribut et le svg ensemble.
 
 ## Règle critique pour les block_id de features
 
@@ -33,34 +33,34 @@ Le pattern par défaut ci-dessous fournit 3 features par tier. Pour en ajouter, 
 
 ```html
 <!-- wp:uagb/container {"block_id":"pricing-section","variationSelected":true,"contentWidth":"alignwide","innerContentCustomWidthDesktop":1280,"directionDesktop":"column","alignItemsDesktop":"center","rowGapDesktop":56,"topPaddingDesktop":100,"bottomPaddingDesktop":100,"topPaddingTablet":60,"bottomPaddingTablet":60,"topPaddingMobile":48,"bottomPaddingMobile":48,"leftPaddingTablet":24,"rightPaddingTablet":24,"leftPaddingMobile":16,"rightPaddingMobile":16,"backgroundType":"color","backgroundColor":"#fafafa"} -->
-<div class="wp-block-uagb-container alignwide uagb-block-pricing-section"><!-- wp:uagb/advanced-heading {"block_id":"pricing-heading","headingTag":"h2","headingTitle":"{{SECTION_HEADLINE}}","headingColor":"var(--ast-global-color-2)","headingAlign":"center","headingFontWeight":700,"headingFontSizeDesktop":40,"headingFontSizeTablet":32,"headingFontSizeMobile":28,"headingLineHeightDesktop":1.2,"separatorWidth":0} -->
+<div class="wp-block-uagb-container alignwide uagb-block-pricing-section"><!-- wp:uagb/advanced-heading {"block_id":"pricing-heading","headingTag":"h2","headingTitle":"{{SECTION_HEADLINE}}","headingColor":"var(--ast-global-color-2)","headingAlign":"center","headFontWeight":700,"headFontSize":40,"headFontSizeTablet":32,"headFontSizeMobile":28,"headLineHeight":1.2,"separatorWidth":0,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-heading"><h2 class="uagb-heading-text">{{SECTION_HEADLINE}}</h2></div>
 <!-- /wp:uagb/advanced-heading -->
 
 <!-- wp:uagb/container {"block_id":"pricing-row","variationSelected":true,"contentWidth":"boxed","directionDesktop":"row","alignItemsDesktop":"stretch","justifyContentDesktop":"space-between","columnGapDesktop":24,"rowGapDesktop":32,"directionTablet":"column","rowGapTablet":24} -->
 <div class="wp-block-uagb-container uagb-block-pricing-row">
 
-<!-- wp:uagb/container {"block_id":"pricing-tier-1","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":32,"widthTypeDesktop":"%","widthTablet":100,"widthTypeTablet":"%","topPaddingDesktop":40,"bottomPaddingDesktop":40,"leftPaddingDesktop":32,"rightPaddingDesktop":32,"backgroundType":"color","backgroundColor":"var(--ast-global-color-5)","borderRadiusTopLeft":16,"borderRadiusTopRight":16,"borderRadiusBottomLeft":16,"borderRadiusBottomRight":16,"boxShadowColor":"rgba(0,0,0,0.08)","boxShadowVOffset":4,"boxShadowBlur":16} -->
-<div class="wp-block-uagb-container uagb-block-pricing-tier-1"><!-- wp:uagb/advanced-heading {"block_id":"pricing-t1-name","headingTag":"h3","headingTitle":"{{T1_NAME}}","headingDesc":"{{T1_DESC}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":700,"headingFontSizeDesktop":24,"subHeadingFontSizeDesktop":15,"subHeadingTopMarginDesktop":8,"separatorWidth":0} -->
+<!-- wp:uagb/container {"block_id":"pricing-tier-1","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":32,"widthType":"%","widthTablet":100,"widthTypeTablet":"%","topPaddingDesktop":40,"bottomPaddingDesktop":40,"leftPaddingDesktop":32,"rightPaddingDesktop":32,"backgroundType":"color","backgroundColor":"var(--ast-global-color-5)","containerBorderTopLeftRadius":16,"containerBorderTopRightRadius":16,"containerBorderBottomLeftRadius":16,"containerBorderBottomRightRadius":16,"boxShadowColor":"rgba(0,0,0,0.08)","boxShadowVOffset":4,"boxShadowBlur":16} -->
+<div class="wp-block-uagb-container uagb-block-pricing-tier-1"><!-- wp:uagb/advanced-heading {"block_id":"pricing-t1-name","headingTag":"h3","headingTitle":"{{T1_NAME}}","headingDesc":"{{T1_DESC}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":700,"headFontSize":24,"subHeadFontSize":15,"headSpace":8,"separatorWidth":0,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t1-name"><h3 class="uagb-heading-text">{{T1_NAME}}</h3><p class="uagb-desc-text">{{T1_DESC}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/advanced-heading {"block_id":"pricing-t1-price","headingTag":"h4","headingTitle":"{{T1_PRICE}}","headingDesc":"{{T1_PERIOD}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":800,"headingFontSizeDesktop":48,"subHeadingFontSizeDesktop":14,"separatorWidth":0} -->
+<!-- wp:uagb/advanced-heading {"block_id":"pricing-t1-price","headingTag":"h4","headingTitle":"{{T1_PRICE}}","headingDesc":"{{T1_PERIOD}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":800,"headFontSize":48,"subHeadFontSize":14,"separatorWidth":0,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t1-price"><h4 class="uagb-heading-text">{{T1_PRICE}}</h4><p class="uagb-desc-text">{{T1_PERIOD}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/icon-list {"block_id":"pricing-t1-features","gap":12,"icon_layout":"horizontal","label_color":"var(--ast-global-color-3)","icon_color":"var(--ast-global-color-0)"} -->
-<div class="wp-block-uagb-icon-list uagb-block-pricing-t1-features"><!-- wp:uagb/icon-list-child {"block_id":"t1-feat-1","label":"{{T1_FEAT1}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t1-feat-1"><span class="uagb-icon-list-label">{{T1_FEAT1}}</span></div>
+<!-- wp:uagb/icon-list {"block_id":"pricing-t1-features","gap":12,"icon_layout":"vertical","iconColor":"var(--ast-global-color-0)","labelColor":"var(--ast-global-color-3)","classMigrate":true,"childMigrate":true} -->
+<div class="wp-block-uagb-icon-list uagb-block-pricing-t1-features"><div class="uagb-icon-list__wrap"><!-- wp:uagb/icon-list-child {"block_id":"t1-feat-1","label":"{{T1_FEAT1}}","icon":"check","link":""} -->
+<div class="wp-block-uagb-icon-list-child uagb-block-t1-feat-1"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T1_FEAT1}}</span></div>
 <!-- /wp:uagb/icon-list-child -->
 
 <!-- wp:uagb/icon-list-child {"block_id":"t1-feat-2","label":"{{T1_FEAT2}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t1-feat-2"><span class="uagb-icon-list-label">{{T1_FEAT2}}</span></div>
+<div class="wp-block-uagb-icon-list-child uagb-block-t1-feat-2"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T1_FEAT2}}</span></div>
 <!-- /wp:uagb/icon-list-child -->
 
 <!-- wp:uagb/icon-list-child {"block_id":"t1-feat-3","label":"{{T1_FEAT3}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t1-feat-3"><span class="uagb-icon-list-label">{{T1_FEAT3}}</span></div>
-<!-- /wp:uagb/icon-list-child --></div>
+<div class="wp-block-uagb-icon-list-child uagb-block-t1-feat-3"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T1_FEAT3}}</span></div>
+<!-- /wp:uagb/icon-list-child --></div></div>
 <!-- /wp:uagb/icon-list -->
 
 <!-- wp:uagb/buttons {"block_id":"pricing-t1-cta-wrap","classMigrate":true,"childMigrate":true,"align":"left"} -->
@@ -70,31 +70,31 @@ Le pattern par défaut ci-dessous fournit 3 features par tier. Pour en ajouter, 
 <!-- /wp:uagb/buttons --></div>
 <!-- /wp:uagb/container -->
 
-<!-- wp:uagb/container {"block_id":"pricing-tier-2","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":34,"widthTypeDesktop":"%","widthTablet":100,"widthTypeTablet":"%","topPaddingDesktop":48,"bottomPaddingDesktop":48,"leftPaddingDesktop":32,"rightPaddingDesktop":32,"backgroundType":"color","backgroundColor":"var(--ast-global-color-5)","borderStyle":"solid","borderTopWidth":2,"borderRightWidth":2,"borderBottomWidth":2,"borderLeftWidth":2,"borderColor":"var(--ast-global-color-0)","borderRadiusTopLeft":16,"borderRadiusTopRight":16,"borderRadiusBottomLeft":16,"borderRadiusBottomRight":16,"boxShadowColor":"rgba(0,0,0,0.16)","boxShadowVOffset":12,"boxShadowBlur":40} -->
-<div class="wp-block-uagb-container uagb-block-pricing-tier-2"><!-- wp:uagb/advanced-heading {"block_id":"pricing-t2-badge","headingTag":"h6","headingTitle":"Le plus populaire","headingColor":"var(--ast-global-color-0)","headingAlign":"left","headingFontWeight":700,"headingFontSizeDesktop":13,"separatorWidth":0} -->
+<!-- wp:uagb/container {"block_id":"pricing-tier-2","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":34,"widthType":"%","widthTablet":100,"widthTypeTablet":"%","topPaddingDesktop":48,"bottomPaddingDesktop":48,"leftPaddingDesktop":32,"rightPaddingDesktop":32,"backgroundType":"color","backgroundColor":"var(--ast-global-color-5)","containerBorderStyle":"solid","containerBorderTopWidth":2,"containerBorderRightWidth":2,"containerBorderBottomWidth":2,"containerBorderLeftWidth":2,"containerBorderColor":"var(--ast-global-color-0)","containerBorderTopLeftRadius":16,"containerBorderTopRightRadius":16,"containerBorderBottomLeftRadius":16,"containerBorderBottomRightRadius":16,"boxShadowColor":"rgba(0,0,0,0.16)","boxShadowVOffset":12,"boxShadowBlur":40} -->
+<div class="wp-block-uagb-container uagb-block-pricing-tier-2"><!-- wp:uagb/advanced-heading {"block_id":"pricing-t2-badge","headingTag":"h6","headingTitle":"Le plus populaire","headingColor":"var(--ast-global-color-0)","headingAlign":"left","headFontWeight":700,"headFontSize":13,"separatorWidth":0,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t2-badge"><h6 class="uagb-heading-text">Le plus populaire</h6></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/advanced-heading {"block_id":"pricing-t2-name","headingTag":"h3","headingTitle":"{{T2_NAME}}","headingDesc":"{{T2_DESC}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":700,"headingFontSizeDesktop":24,"subHeadingFontSizeDesktop":15,"subHeadingTopMarginDesktop":8,"separatorWidth":0} -->
+<!-- wp:uagb/advanced-heading {"block_id":"pricing-t2-name","headingTag":"h3","headingTitle":"{{T2_NAME}}","headingDesc":"{{T2_DESC}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":700,"headFontSize":24,"subHeadFontSize":15,"headSpace":8,"separatorWidth":0,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t2-name"><h3 class="uagb-heading-text">{{T2_NAME}}</h3><p class="uagb-desc-text">{{T2_DESC}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/advanced-heading {"block_id":"pricing-t2-price","headingTag":"h4","headingTitle":"{{T2_PRICE}}","headingDesc":"{{T2_PERIOD}}","headingColor":"var(--ast-global-color-0)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":800,"headingFontSizeDesktop":56,"subHeadingFontSizeDesktop":14,"separatorWidth":0} -->
+<!-- wp:uagb/advanced-heading {"block_id":"pricing-t2-price","headingTag":"h4","headingTitle":"{{T2_PRICE}}","headingDesc":"{{T2_PERIOD}}","headingColor":"var(--ast-global-color-0)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":800,"headFontSize":56,"subHeadFontSize":14,"separatorWidth":0,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t2-price"><h4 class="uagb-heading-text">{{T2_PRICE}}</h4><p class="uagb-desc-text">{{T2_PERIOD}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/icon-list {"block_id":"pricing-t2-features","gap":12,"icon_layout":"horizontal","label_color":"var(--ast-global-color-2)","icon_color":"var(--ast-global-color-0)"} -->
-<div class="wp-block-uagb-icon-list uagb-block-pricing-t2-features"><!-- wp:uagb/icon-list-child {"block_id":"t2-feat-1","label":"{{T2_FEAT1}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t2-feat-1"><span class="uagb-icon-list-label">{{T2_FEAT1}}</span></div>
+<!-- wp:uagb/icon-list {"block_id":"pricing-t2-features","gap":12,"icon_layout":"vertical","iconColor":"var(--ast-global-color-0)","labelColor":"var(--ast-global-color-2)","classMigrate":true,"childMigrate":true} -->
+<div class="wp-block-uagb-icon-list uagb-block-pricing-t2-features"><div class="uagb-icon-list__wrap"><!-- wp:uagb/icon-list-child {"block_id":"t2-feat-1","label":"{{T2_FEAT1}}","icon":"check","link":""} -->
+<div class="wp-block-uagb-icon-list-child uagb-block-t2-feat-1"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T2_FEAT1}}</span></div>
 <!-- /wp:uagb/icon-list-child -->
 
 <!-- wp:uagb/icon-list-child {"block_id":"t2-feat-2","label":"{{T2_FEAT2}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t2-feat-2"><span class="uagb-icon-list-label">{{T2_FEAT2}}</span></div>
+<div class="wp-block-uagb-icon-list-child uagb-block-t2-feat-2"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T2_FEAT2}}</span></div>
 <!-- /wp:uagb/icon-list-child -->
 
 <!-- wp:uagb/icon-list-child {"block_id":"t2-feat-3","label":"{{T2_FEAT3}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t2-feat-3"><span class="uagb-icon-list-label">{{T2_FEAT3}}</span></div>
-<!-- /wp:uagb/icon-list-child --></div>
+<div class="wp-block-uagb-icon-list-child uagb-block-t2-feat-3"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T2_FEAT3}}</span></div>
+<!-- /wp:uagb/icon-list-child --></div></div>
 <!-- /wp:uagb/icon-list -->
 
 <!-- wp:uagb/buttons {"block_id":"pricing-t2-cta-wrap","classMigrate":true,"childMigrate":true,"align":"left"} -->
@@ -104,27 +104,27 @@ Le pattern par défaut ci-dessous fournit 3 features par tier. Pour en ajouter, 
 <!-- /wp:uagb/buttons --></div>
 <!-- /wp:uagb/container -->
 
-<!-- wp:uagb/container {"block_id":"pricing-tier-3","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":32,"widthTypeDesktop":"%","widthTablet":100,"widthTypeTablet":"%","topPaddingDesktop":40,"bottomPaddingDesktop":40,"leftPaddingDesktop":32,"rightPaddingDesktop":32,"backgroundType":"color","backgroundColor":"var(--ast-global-color-5)","borderRadiusTopLeft":16,"borderRadiusTopRight":16,"borderRadiusBottomLeft":16,"borderRadiusBottomRight":16,"boxShadowColor":"rgba(0,0,0,0.08)","boxShadowVOffset":4,"boxShadowBlur":16} -->
-<div class="wp-block-uagb-container uagb-block-pricing-tier-3"><!-- wp:uagb/advanced-heading {"block_id":"pricing-t3-name","headingTag":"h3","headingTitle":"{{T3_NAME}}","headingDesc":"{{T3_DESC}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":700,"headingFontSizeDesktop":24,"subHeadingFontSizeDesktop":15,"separatorWidth":0} -->
+<!-- wp:uagb/container {"block_id":"pricing-tier-3","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":32,"widthType":"%","widthTablet":100,"widthTypeTablet":"%","topPaddingDesktop":40,"bottomPaddingDesktop":40,"leftPaddingDesktop":32,"rightPaddingDesktop":32,"backgroundType":"color","backgroundColor":"var(--ast-global-color-5)","containerBorderTopLeftRadius":16,"containerBorderTopRightRadius":16,"containerBorderBottomLeftRadius":16,"containerBorderBottomRightRadius":16,"boxShadowColor":"rgba(0,0,0,0.08)","boxShadowVOffset":4,"boxShadowBlur":16} -->
+<div class="wp-block-uagb-container uagb-block-pricing-tier-3"><!-- wp:uagb/advanced-heading {"block_id":"pricing-t3-name","headingTag":"h3","headingTitle":"{{T3_NAME}}","headingDesc":"{{T3_DESC}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":700,"headFontSize":24,"subHeadFontSize":15,"separatorWidth":0,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t3-name"><h3 class="uagb-heading-text">{{T3_NAME}}</h3><p class="uagb-desc-text">{{T3_DESC}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/advanced-heading {"block_id":"pricing-t3-price","headingTag":"h4","headingTitle":"{{T3_PRICE}}","headingDesc":"{{T3_PERIOD}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":800,"headingFontSizeDesktop":48,"subHeadingFontSizeDesktop":14,"separatorWidth":0} -->
+<!-- wp:uagb/advanced-heading {"block_id":"pricing-t3-price","headingTag":"h4","headingTitle":"{{T3_PRICE}}","headingDesc":"{{T3_PERIOD}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":800,"headFontSize":48,"subHeadFontSize":14,"separatorWidth":0,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-pricing-t3-price"><h4 class="uagb-heading-text">{{T3_PRICE}}</h4><p class="uagb-desc-text">{{T3_PERIOD}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
-<!-- wp:uagb/icon-list {"block_id":"pricing-t3-features","gap":12,"icon_layout":"horizontal","label_color":"var(--ast-global-color-3)","icon_color":"var(--ast-global-color-0)"} -->
-<div class="wp-block-uagb-icon-list uagb-block-pricing-t3-features"><!-- wp:uagb/icon-list-child {"block_id":"t3-feat-1","label":"{{T3_FEAT1}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t3-feat-1"><span class="uagb-icon-list-label">{{T3_FEAT1}}</span></div>
+<!-- wp:uagb/icon-list {"block_id":"pricing-t3-features","gap":12,"icon_layout":"vertical","iconColor":"var(--ast-global-color-0)","labelColor":"var(--ast-global-color-3)","classMigrate":true,"childMigrate":true} -->
+<div class="wp-block-uagb-icon-list uagb-block-pricing-t3-features"><div class="uagb-icon-list__wrap"><!-- wp:uagb/icon-list-child {"block_id":"t3-feat-1","label":"{{T3_FEAT1}}","icon":"check","link":""} -->
+<div class="wp-block-uagb-icon-list-child uagb-block-t3-feat-1"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T3_FEAT1}}</span></div>
 <!-- /wp:uagb/icon-list-child -->
 
 <!-- wp:uagb/icon-list-child {"block_id":"t3-feat-2","label":"{{T3_FEAT2}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t3-feat-2"><span class="uagb-icon-list-label">{{T3_FEAT2}}</span></div>
+<div class="wp-block-uagb-icon-list-child uagb-block-t3-feat-2"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T3_FEAT2}}</span></div>
 <!-- /wp:uagb/icon-list-child -->
 
 <!-- wp:uagb/icon-list-child {"block_id":"t3-feat-3","label":"{{T3_FEAT3}}","icon":"check","link":""} -->
-<div class="wp-block-uagb-icon-list-child uagb-block-t3-feat-3"><span class="uagb-icon-list-label">{{T3_FEAT3}}</span></div>
-<!-- /wp:uagb/icon-list-child --></div>
+<div class="wp-block-uagb-icon-list-child uagb-block-t3-feat-3"><span class="uagb-icon-list__source-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></span><span class="uagb-icon-list__label">{{T3_FEAT3}}</span></div>
+<!-- /wp:uagb/icon-list-child --></div></div>
 <!-- /wp:uagb/icon-list -->
 
 <!-- wp:uagb/buttons {"block_id":"pricing-t3-cta-wrap","classMigrate":true,"childMigrate":true,"align":"left"} -->

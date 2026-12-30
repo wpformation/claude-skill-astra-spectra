@@ -680,6 +680,21 @@ Détecté pendant le POC du skill `claude-skill-gutenberg-core` le 02/05/2026 su
 
 ---
 
+## 26. Attributs lus par Spectra 2.20 : noms réels, classMigrate, gradientValue
+
+**Symptôme** : titres sans alignement ni taille, dégradé hors palette, blocs « invalides » dans l'éditeur, alors que le pre-flight est vert.
+
+**Cause** : Spectra ignore sans bruit tout attribut absent de son schéma (`createBlock` le supprime). Les noms inventés (`headingFontSizeDesktop`, `iconBgColor`, `borderRadiusTopLeft`, `widthTypeDesktop`…) n'ont aucun effet. Trois pièges de fond (contrôlés en rendu réel, Astra 4.14.5 et Spectra 2.20.11) :
+- `classMigrate: true` est requis sur advanced-heading, info-box, icon-list (+ `childMigrate`), marketing-button, buttons (+ `childMigrate`) et quelques autres : sans lui, le CSS PHP vise `#uagb-adv-heading-ID` et taille, couleur et alignement ne s'appliquent pas.
+- Dégradé d'un conteneur : seul `gradientValue` (chaîne CSS complète, `var(--ast-global-color-0)` permis) sert au rendu ; `backgroundGradient*` et `gradientColor*` sont ignorés.
+- `uagb/info-box` n'a ni fond, ni ombre, ni largeur : ces réglages passent sur un `uagb/container` qui l'enveloppe. Son svg d'icône est dans le HTML enregistré.
+
+**Fix** : `scripts/fix-attrs.py` applique les renommages (table `scripts/spectra-attr-map.json`, issue de la comparaison avec le schéma réel), ajoute `classMigrate` et convertit les dégradés. `scripts/editor-check.py` charge un pattern dans l'éditeur, compte les blocs invalides, liste les attributs ignorés et capture le rendu. `scripts/fix-pattern.sh` enchaîne les deux. Relire chaque diff : la forme canonique d'un bloc exotique peut remplacer le contenu réel par des valeurs par défaut.
+
+**Détection** : `editor-check.py` (`invalides` et `attributs_ignores` doivent valoir 0 et vide).
+
+---
+
 ## Comment cette doc évolue
 
 À chaque nouveau piège détecté lors d'un test sur un nouveau site / nouvelle palette / nouvelle version Spectra, ajouter une entrée numérotée avec les 4 sections **Symptôme / Cause / Fix / Détection**.

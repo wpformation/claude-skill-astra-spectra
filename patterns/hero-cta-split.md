@@ -19,8 +19,8 @@
 
 ```html
 <!-- wp:uagb/container {"block_id":"hero-split","variationSelected":true,"contentWidth":"alignwide","innerContentCustomWidthDesktop":1280,"directionDesktop":"row","alignItemsDesktop":"center","justifyContentDesktop":"space-between","columnGapDesktop":80,"rowGapTablet":40,"directionTablet":"column","topPaddingDesktop":100,"bottomPaddingDesktop":100,"topPaddingTablet":60,"bottomPaddingTablet":60,"topPaddingMobile":40,"bottomPaddingMobile":40,"leftPaddingTablet":24,"rightPaddingTablet":24,"leftPaddingMobile":16,"rightPaddingMobile":16,"backgroundType":"color","backgroundColor":"#ffffff"} -->
-<div class="wp-block-uagb-container alignwide uagb-block-hero-split"><!-- wp:uagb/container {"block_id":"hero-split-text","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":50,"widthTypeDesktop":"%","widthTablet":100,"widthTypeTablet":"%"} -->
-<div class="wp-block-uagb-container uagb-block-hero-split-text"><!-- wp:uagb/advanced-heading {"block_id":"hero-split-heading","headingTag":"h1","headingTitle":"{{HEADLINE}}","headingDesc":"{{SUBLINE}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headingFontWeight":700,"headingFontSizeDesktop":56,"headingFontSizeTablet":42,"headingFontSizeMobile":36,"subHeadingFontSizeDesktop":20,"subHeadingFontSizeTablet":18,"subHeadingFontSizeMobile":16,"headingLineHeightDesktop":1.15,"subHeadingTopMarginDesktop":16} -->
+<div class="wp-block-uagb-container alignwide uagb-block-hero-split"><!-- wp:uagb/container {"block_id":"hero-split-text","variationSelected":true,"contentWidth":"boxed","directionDesktop":"column","alignItemsDesktop":"flex-start","rowGapDesktop":24,"widthDesktop":50,"widthType":"%","widthTablet":100,"widthTypeTablet":"%"} -->
+<div class="wp-block-uagb-container uagb-block-hero-split-text"><!-- wp:uagb/advanced-heading {"block_id":"hero-split-heading","headingTag":"h1","headingTitle":"{{HEADLINE}}","headingDesc":"{{SUBLINE}}","headingColor":"var(--ast-global-color-2)","subHeadingColor":"var(--ast-global-color-3)","headingAlign":"left","headFontWeight":700,"headFontSize":56,"headFontSizeTablet":42,"headFontSizeMobile":36,"subHeadFontSize":20,"subHeadFontSizeTablet":18,"subHeadFontSizeMobile":16,"headLineHeight":1.15,"headSpace":16,"headingDescToggle":true,"classMigrate":true} -->
 <div class="wp-block-uagb-advanced-heading uagb-block-hero-split-heading"><h1 class="uagb-heading-text">{{HEADLINE}}</h1><p class="uagb-desc-text">{{SUBLINE}}</p></div>
 <!-- /wp:uagb/advanced-heading -->
 
@@ -35,9 +35,9 @@
 <!-- /wp:uagb/buttons --></div>
 <!-- /wp:uagb/container -->
 
-<!-- wp:uagb/container {"block_id":"hero-split-image","variationSelected":true,"contentWidth":"boxed","widthDesktop":45,"widthTypeDesktop":"%","widthTablet":100,"widthTypeTablet":"%"} -->
-<div class="wp-block-uagb-container uagb-block-hero-split-image"><!-- wp:uagb/image {"block_id":"hero-image","url":"{{HERO_IMAGE_URL}}","alt":"{{HERO_IMAGE_ALT}}","borderRadiusTopLeft":24,"borderRadiusTopRight":24,"borderRadiusBottomLeft":24,"borderRadiusBottomRight":24,"boxShadowColor":"rgba(0,0,0,0.12)","boxShadowVOffset":24,"boxShadowBlur":48} -->
-<figure class="wp-block-uagb-image uagb-block-hero-image"><img src="{{HERO_IMAGE_URL}}" alt="{{HERO_IMAGE_ALT}}"/></figure>
+<!-- wp:uagb/container {"block_id":"hero-split-image","variationSelected":true,"contentWidth":"boxed","widthDesktop":45,"widthType":"%","widthTablet":100,"widthTypeTablet":"%"} -->
+<div class="wp-block-uagb-container uagb-block-hero-split-image"><!-- wp:uagb/image {"block_id":"hero-image","url":"{{HERO_IMAGE_URL}}","alt":"{{HERO_IMAGE_ALT}}","imageBoxShadowColor":"rgba(0,0,0,0.12)","imageBoxShadowVOffset":24,"imageBoxShadowBlur":48,"imageBorderTopLeftRadius":24,"imageBorderTopRightRadius":24,"imageBorderBottomLeftRadius":24,"imageBorderBottomRightRadius":24} -->
+<div class="wp-block-uagb-image uagb-block-hero-image wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none"><figure class="wp-block-uagb-image__figure"><img srcset="{{HERO_IMAGE_URL}} " sizes="(max-width: 480px) 150px" src="{{HERO_IMAGE_URL}}" alt="{{HERO_IMAGE_ALT}}" width="" height="" title="" loading="lazy" role="img"/></figure></div>
 <!-- /wp:uagb/image --></div>
 <!-- /wp:uagb/container --></div>
 <!-- /wp:uagb/container -->
